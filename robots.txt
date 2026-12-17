@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://aixbekfvekc.github.io/histoire-kurdistan-secours/sitemap.xml
+Sitemap: https://histoirekurde.fr/sitemap.xml
