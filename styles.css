@@ -481,3 +481,57 @@ input[type="search"] { width: 100%; font: inherit; font-size: 1rem; padding: 10p
 /* Bureau : la marque reste sur une ligne, le menu peut défiler */
 .brand { white-space: nowrap; }
 @media (min-width: 860px) { .nav ul { min-width: 0; overflow-x: auto; } }
+
+/* ===== Ajouts MA-8b ===== */
+.share-status { margin: 12px 0 0; min-height: 1.2em; color: #f5c542; font-size: .92rem; }
+
+/* Le saviez-vous ? */
+.dyk-section { padding-top: 32px; padding-bottom: 32px; }
+.dyk { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--gold); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow); }
+.dyk-label { margin: 0 0 8px; font-weight: 700; color: var(--green-dark); font-family: var(--serif); font-size: 1.2rem; }
+.dyk-count { font-family: var(--sans); font-size: .8rem; font-weight: 600; color: var(--muted); margin-left: 6px; }
+.dyk-text { margin: 0 0 14px; font-size: 1.05rem; min-height: 3.4em; }
+.dyk-actions { display: flex; gap: 10px; }
+
+/* Frise : volet dépliable */
+.tl-more { margin-top: 10px; border-top: 1px dashed var(--line); padding-top: 8px; }
+.tl-more summary { cursor: pointer; font-weight: 600; font-size: .9rem; color: var(--green); padding: 4px 0; min-height: 32px; }
+.tl-more p { margin: 6px 0 0; color: var(--muted); font-size: .95rem; }
+
+/* Lexique */
+.words small { color: var(--muted); font-weight: 400; margin-left: 4px; white-space: nowrap; }
+.lexique th[scope="row"] { font-weight: 500; background: transparent; color: var(--ink); }
+.lexique [lang="ckb"] { font-size: 1.15rem; }
+
+/* Quiz : liste */
+.quiz-levels { border: 0; padding: 0; margin: 0 0 14px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.quiz-levels legend { font-weight: 700; font-size: .9rem; padding: 0; margin-bottom: 6px; float: left; width: 100%; }
+.quiz-levels label { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--bg); border-radius: 999px; padding: 7px 12px; cursor: pointer; font-size: .9rem; min-height: 38px; }
+.quiz-levels label:has(input:checked) { background: var(--green-dark); border-color: var(--green-dark); color: #fff; }
+.quiz-levels input { accent-color: var(--gold); }
+.quiz-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.quiz-card { display: flex; gap: 12px; align-items: flex-start; width: 100%; text-align: left; font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; cursor: pointer; min-height: 64px; }
+.quiz-card:hover { border-color: var(--green); }
+.quiz-card-mix { border-color: var(--gold); }
+.quiz-icon { font-size: 1.6rem; line-height: 1.2; flex: none; }
+.quiz-card-body { display: flex; flex-direction: column; gap: 2px; }
+.quiz-card-title { font-weight: 700; }
+.quiz-card-desc { font-size: .88rem; color: var(--muted); }
+.quiz-card-count, .quiz-card-best { font-size: .8rem; color: var(--green); font-weight: 600; }
+.quiz-card-best { color: var(--muted); font-weight: 500; }
+@media (min-width: 640px) { .quiz-list { grid-template-columns: 1fr 1fr; } }
+.quiz-play-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+.quiz-name { margin: 0; font-weight: 700; color: var(--green-dark); }
+.quiz-result { margin-top: 8px; }
+#quiz-box { scroll-margin-top: calc(var(--nav-h) + 12px); }
+.quiz-option.correct .quiz-letter, .quiz-option.wrong .quiz-letter { background: rgba(255,255,255,.7); color: #1f2421; }
+
+:root[data-theme="dark"] .dyk-label, :root[data-theme="dark"] .quiz-name { color: #d8ecdc; }
+:root[data-theme="dark"] .quiz-levels label:has(input:checked) { background: #2f6b47; border-color: #2f6b47; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .dyk-label, :root:not([data-theme="light"]) .quiz-name { color: #d8ecdc; }
+  :root:not([data-theme="light"]) .quiz-levels label:has(input:checked) { background: #2f6b47; border-color: #2f6b47; }
+}
+@media print { .dyk-actions, .quiz, #share-btn { display: none !important; } .tl-more p { display: block; } }
+
+[hidden] { display: none !important; }

@@ -129,6 +129,12 @@
       var d = el("p", "", ev.detail);
       li.appendChild(h);
       li.appendChild(d);
+      if (ev.more) {
+        var det = el("details", "tl-more");
+        det.appendChild(el("summary", "", "En savoir plus"));
+        det.appendChild(el("p", "", ev.more));
+        li.appendChild(det);
+      }
       timelineEl.appendChild(li);
     });
     prevBtn.disabled = currentIndex === 0;
@@ -284,34 +290,108 @@
     glossStatus.textContent = q ? n + " terme" + (n > 1 ? "s" : "") + " trouvé" + (n > 1 ? "s" : "") : "";
   });
 
-  // ---- Quiz ----
+  // ---- Quiz thématiques ----
   (function initQuiz() {
     var box = document.getElementById("quiz-box");
-    if (!box || typeof QUIZ === "undefined") return;
+    if (!box || typeof QUIZZES === "undefined") return;
+    var listEl = document.getElementById("quiz-list");
+    var playEl = document.getElementById("quiz-play");
+    var titleEl = document.getElementById("quiz-title");
     var stepEl = document.getElementById("quiz-step");
     var qEl = document.getElementById("quiz-question");
     var optsEl = document.getElementById("quiz-options");
     var fbEl = document.getElementById("quiz-feedback");
     var nextB = document.getElementById("quiz-next");
     var restartB = document.getElementById("quiz-restart");
+    var backB = document.getElementById("quiz-back");
     var scoreEl = document.getElementById("quiz-score");
+    var resultEl = document.getElementById("quiz-result");
     var bar = document.getElementById("quiz-bar");
-    var i = 0, score = 0, answered = false;
+    var levelInputs = Array.prototype.slice.call(document.querySelectorAll('input[name="quiz-level"]'));
+    var LEVELS = { 1: "Facile", 2: "Moyen", 3: "Difficile" };
     var letters = ["A", "B", "C", "D"];
+    var MIXED_LEN = 15;
+    var current = null, questions = [], i = 0, score = 0, answered = false;
 
-    function setBar(v) { bar.className = "qb-" + v; }
-    function render() {
+    function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+    function level() {
+      var v = "0";
+      levelInputs.forEach(function (r) { if (r.checked) v = r.value; });
+      return v;
+    }
+    function shuffle(a) {
+      a = a.slice();
+      for (var k = a.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)); var t = a[k]; a[k] = a[j]; a[j] = t; }
+      return a;
+    }
+    function pool(quiz) {
+      var lv = level();
+      var all = quiz.id === "mixte" ? QUIZZES.reduce(function (acc, z) { return acc.concat(z.questions.map(function (x) { return { x: x, from: z.title }; })); }, []) : quiz.questions.map(function (x) { return { x: x, from: null }; });
+      var f = lv === "0" ? all : all.filter(function (o) { return String(o.x.n) === lv; });
+      return f.length ? f : all;
+    }
+    function bestKey(quiz) { return "hk-quiz-best-" + quiz.id + "-" + level(); }
+    function bestText(quiz) {
+      var b = store(bestKey(quiz));
+      return b ? "Meilleur score : " + b : "Pas encore joué";
+    }
+    var MODES = QUIZZES.concat([{ id: "mixte", icon: "🎲", title: "Quiz mélangé", desc: MIXED_LEN + " questions tirées au hasard parmi tous les thèmes" }]);
+
+    function renderList() {
+      listEl.innerHTML = "";
+      MODES.forEach(function (z) {
+        var li = document.createElement("li");
+        var b = el("button", "quiz-card" + (z.id === "mixte" ? " quiz-card-mix" : ""));
+        b.type = "button";
+        b.dataset.quiz = z.id;
+        var ic = el("span", "quiz-icon", z.icon); ic.setAttribute("aria-hidden", "true");
+        b.appendChild(ic);
+        var body = el("span", "quiz-card-body");
+        body.appendChild(el("span", "quiz-card-title", z.title));
+        body.appendChild(el("span", "quiz-card-desc", z.desc));
+        var n = pool(z).length;
+        if (z.id !== "mixte") body.appendChild(el("span", "quiz-card-count", n + " question" + (n > 1 ? "s" : "")));
+        body.appendChild(el("span", "quiz-card-best", bestText(z)));
+        b.appendChild(body);
+        b.addEventListener("click", function () { start(z); });
+        li.appendChild(b);
+        listEl.appendChild(li);
+      });
+    }
+    levelInputs.forEach(function (r) { r.addEventListener("change", renderList); });
+
+    function setBar(v, total) { bar.className = "qb-" + Math.round((v / total) * 10); }
+
+    function start(z) {
+      current = z;
+      var p = shuffle(pool(z));
+      if (z.id === "mixte") p = p.slice(0, MIXED_LEN);
+      questions = p.map(function (o) {
+        var opts = shuffle(o.x.o.map(function (t, k) { return { t: t, ok: k === 0 }; }));
+        return { q: o.x.q, e: o.x.e, n: o.x.n, from: o.from, opts: opts };
+      });
+      i = 0; score = 0;
+      listEl.parentNode.hidden = true;
+      playEl.hidden = false;
+      resultEl.hidden = true;
+      render(true);
+    }
+
+    function render(first) {
       answered = false;
-      var q = QUIZ[i];
-      stepEl.textContent = "Question " + (i + 1) + " sur " + QUIZ.length + " · Score : " + score;
-      setBar(i);
+      var q = questions[i];
+      titleEl.textContent = current.title;
+      var s = "Question " + (i + 1) + " sur " + questions.length + " · Score : " + score + " · " + LEVELS[q.n];
+      if (q.from) s += " · " + q.from;
+      stepEl.textContent = s;
+      setBar(i, questions.length);
       qEl.textContent = q.q;
       optsEl.innerHTML = "";
-      q.options.forEach(function (o, k) {
+      q.opts.forEach(function (o, k) {
         var b = el("button", "quiz-option");
         b.type = "button";
         b.appendChild(el("span", "quiz-letter", letters[k]));
-        b.appendChild(el("span", "", o));
+        b.appendChild(el("span", "", o.t));
         b.addEventListener("click", function () { answer(k); });
         optsEl.appendChild(b);
       });
@@ -320,38 +400,61 @@
       nextB.hidden = true;
       restartB.hidden = true;
       scoreEl.hidden = true;
+      resultEl.hidden = true;
+      optsEl.hidden = false;
+      if (!first) qEl.focus(); else qEl.focus({ preventScroll: false });
+      if (first) box.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
     }
+
     function answer(k) {
       if (answered) return;
       answered = true;
-      var q = QUIZ[i];
+      var q = questions[i];
       var btns = optsEl.querySelectorAll("button");
       Array.prototype.forEach.call(btns, function (b, j) {
         b.disabled = true;
-        if (j === q.answer) { b.classList.add("correct"); b.appendChild(el("span", "sr-only", " (bonne réponse)")); }
-        if (j === k && k !== q.answer) { b.classList.add("wrong"); b.appendChild(el("span", "sr-only", " (votre réponse, incorrecte)")); }
+        if (q.opts[j].ok) { b.classList.add("correct"); b.appendChild(el("span", "sr-only", " (bonne réponse)")); }
+        if (j === k && !q.opts[j].ok) { b.classList.add("wrong"); b.appendChild(el("span", "sr-only", " (votre réponse, incorrecte)")); }
       });
-      if (k === q.answer) { score++; fbEl.textContent = "Bonne réponse ! " + q.explain; fbEl.classList.add("ok"); }
-      else { fbEl.textContent = "Mauvaise réponse. " + q.explain; fbEl.classList.add("ko"); }
-      stepEl.textContent = "Question " + (i + 1) + " sur " + QUIZ.length + " · Score : " + score;
-      if (i < QUIZ.length - 1) { nextB.hidden = false; nextB.focus(); }
+      if (q.opts[k].ok) { score++; fbEl.textContent = "Bonne réponse ! " + q.e; fbEl.classList.add("ok"); }
+      else { fbEl.textContent = "Mauvaise réponse. " + q.e; fbEl.classList.add("ko"); }
+      stepEl.textContent = stepEl.textContent.replace(/Score : \d+/, "Score : " + score);
+      if (i < questions.length - 1) { nextB.hidden = false; nextB.focus(); }
       else { finish(); }
     }
+
     function finish() {
-      setBar(QUIZ.length);
-      var msg = "Résultat : " + score + " / " + QUIZ.length + ". ";
-      if (score === QUIZ.length) msg += "Parfait, bravo !";
-      else if (score >= QUIZ.length * 0.7) msg += "Très bien !";
-      else if (score >= QUIZ.length * 0.4) msg += "Pas mal, vous pouvez relire la frise pour progresser.";
-      else msg += "Parcourez la frise et les sections du site, puis réessayez.";
-      scoreEl.textContent = msg;
+      setBar(questions.length, questions.length);
+      var total = questions.length;
+      var ratio = score / total;
+      var prev = parseInt((store(bestKey(current)) || "0").split("/")[0], 10) || 0;
+      var record = score > prev;
+      store(bestKey(current), Math.max(prev, score) + "/" + total);
+      var msg;
+      if (ratio === 1) msg = "Parfait, bravo !";
+      else if (ratio >= 0.7) msg = "Très bien !";
+      else if (ratio >= 0.4) msg = "Pas mal : relisez les sections du site pour progresser.";
+      else msg = "Parcourez le site, puis réessayez.";
+      scoreEl.textContent = "Résultat : " + score + " / " + total + ". " + msg + (record ? " Nouveau meilleur score !" : " Meilleur score : " + store(bestKey(current)) + ".");
       scoreEl.hidden = false;
+      resultEl.hidden = false;
       restartB.hidden = false;
       restartB.focus();
     }
-    nextB.addEventListener("click", function () { i++; render(); qEl.focus(); });
-    restartB.addEventListener("click", function () { i = 0; score = 0; render(); qEl.focus(); });
-    render();
+
+    function back() {
+      playEl.hidden = true;
+      listEl.parentNode.hidden = false;
+      renderList();
+      var card = listEl.querySelector('[data-quiz="' + (current ? current.id : "") + '"]');
+      (card || listEl).focus({ preventScroll: true });
+      box.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    }
+
+    nextB.addEventListener("click", function () { i++; render(false); });
+    restartB.addEventListener("click", function () { start(current); });
+    backB.addEventListener("click", back);
+    renderList();
   })();
 
   // ---- Recherche sur la page ----
@@ -448,6 +551,60 @@
       if (found.length > 30) status.textContent += " (30 premiers affichés)";
     }
     input.addEventListener("input", run);
+  })();
+
+
+  // ---- Le saviez-vous ? ----
+  (function initDyk() {
+    var textEl = document.getElementById("dyk-text");
+    if (!textEl || typeof FACTS === "undefined" || !FACTS.length) return;
+    var countEl = document.getElementById("dyk-count");
+    var order = [], pos = -1, timer = null;
+    function reshuffle() {
+      order = FACTS.map(function (_, k) { return k; });
+      for (var k = order.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)); var t = order[k]; order[k] = order[j]; order[j] = t; }
+    }
+    function show(i) {
+      pos = (i + order.length) % order.length;
+      textEl.textContent = FACTS[order[pos]];
+      countEl.textContent = (pos + 1) + " / " + order.length;
+    }
+    function schedule() {
+      if (timer) clearInterval(timer);
+      if (reduceMotion) return;
+      timer = setInterval(function () { if (!document.hidden) show(pos + 1); }, 12000);
+    }
+    reshuffle();
+    show(0);
+    schedule();
+    document.getElementById("dyk-next").addEventListener("click", function () { show(pos + 1); schedule(); });
+    document.getElementById("dyk-prev").addEventListener("click", function () { show(pos - 1); schedule(); });
+    var card = document.getElementById("dyk");
+    card.addEventListener("mouseenter", function () { if (timer) clearInterval(timer); });
+    card.addEventListener("mouseleave", schedule);
+    card.addEventListener("focusin", function () { if (timer) clearInterval(timer); });
+    card.addEventListener("focusout", schedule);
+  })();
+
+  // ---- Partage ----
+  (function initShare() {
+    var btn = document.getElementById("share-btn");
+    var status = document.getElementById("share-status");
+    if (!btn) return;
+    var url = "https://histoirekurde.fr/";
+    var canShare = typeof navigator.share === "function";
+    var canCopy = !!(navigator.clipboard && navigator.clipboard.writeText);
+    if (!canShare && !canCopy) return;
+    btn.hidden = false;
+    if (!canShare) btn.textContent = "Copier le lien";
+    btn.addEventListener("click", function () {
+      status.textContent = "";
+      if (canShare) {
+        navigator.share({ title: document.title, text: "Histoire du Kurdistan : des origines à 2026", url: url }).catch(function () {});
+      } else {
+        navigator.clipboard.writeText(url).then(function () { status.textContent = "Lien copié : " + url; }, function () { status.textContent = "Copie impossible. Adresse du site : " + url; });
+      }
+    });
   })();
 
   // ---- Navigation : section active, ombre, retour en haut, progression ----

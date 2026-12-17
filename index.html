@@ -3,10 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com https://gc.zgo.at; style-src 'self' https://fonts.googleapis.com https://unpkg.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://tile.openstreetmap.org https://unpkg.com https://histoirekurde.goatcounter.com; connect-src 'self' https://histoirekurde.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <script src="theme.js"></script>
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Histoire du Kurdistan : des origines à 2026, régions, langue et culture</title>
-  <meta name="description" content="Une histoire détaillée du Kurdistan : frise de 60 étapes, carte de 30 villes, les quatre régions (Bakur, Başûr, Rojhilat, Rojava), les langues, les religions, la culture, la diaspora, 24 figures, un glossaire et un quiz.">
+  <meta name="description" content="Une histoire détaillée du Kurdistan : frise de 60 étapes, carte de 30 villes, les quatre régions (Bakur, Başûr, Rojhilat, Rojava), les langues, les religions, la culture, la diaspora, 24 figures, un glossaire et 80 questions de quiz.">
   <meta name="theme-color" content="#173b2a">
   <link rel="canonical" href="https://histoirekurde.fr/">
   <meta property="og:type" content="website">
@@ -49,6 +50,7 @@
         <li><a href="#qui">Qui sont les Kurdes ?</a></li>
         <li><a href="#carte">Carte</a></li>
         <li><a href="#regions">Régions</a></li>
+        <li><a href="#saviez-vous">Le saviez-vous ?</a></li>
         <li><a href="#frise">Frise</a></li>
         <li><a href="#langues">Langues</a></li>
         <li><a href="#religions">Religions</a></li>
@@ -88,7 +90,9 @@
         <a class="btn btn-primary" href="#frise">Parcourir la frise</a>
         <a class="btn" href="#sommaire">Voir le sommaire</a>
         <a class="btn" href="#quiz">Tester ses connaissances</a>
+        <button type="button" class="btn" id="share-btn" hidden>Partager le site</button>
       </div>
+      <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
     </div>
   </header>
 
@@ -106,7 +110,7 @@
         <li><a href="#diaspora"><span>La diaspora kurde</span><small>Europe, France, Caucase, Asie centrale</small></a></li>
         <li><a href="#figures"><span>Figures marquantes</span><small>24 personnages de l'histoire et de la culture</small></a></li>
         <li><a href="#glossaire"><span>Glossaire</span><small>Les mots clés expliqués</small></a></li>
-        <li><a href="#quiz"><span>Quiz</span><small>10 questions pour réviser</small></a></li>
+        <li><a href="#quiz"><span>Quiz</span><small>8 quiz thématiques, 80 questions</small></a></li>
         <li><a href="#sources"><span>Sources</span><small>Les références utilisées</small></a></li>
       </ol>
     </nav>
@@ -200,6 +204,17 @@
       <p class="caption">En dehors de ces quatre parties, des communautés kurdes vivent depuis longtemps dans le Khorassan iranien, en Anatolie centrale, au Liban et dans le Caucase.</p>
     </section>
 
+    <section id="saviez-vous" class="section dyk-section" aria-labelledby="dyk-titre">
+      <div class="dyk" id="dyk">
+        <p class="dyk-label"><span aria-hidden="true">💡</span> <span id="dyk-titre">Le saviez-vous ?</span> <span class="dyk-count" id="dyk-count"></span></p>
+        <p class="dyk-text" id="dyk-text" aria-live="polite">Le nom « Kurdistan » apparaît sous les Seldjoukides, au XIIe siècle.</p>
+        <div class="dyk-actions">
+          <button type="button" class="btn btn-small" id="dyk-prev" aria-label="Fait précédent">←</button>
+          <button type="button" class="btn btn-small btn-solid" id="dyk-next">Un autre fait →</button>
+        </div>
+      </div>
+    </section>
+
     <section id="frise" class="section">
       <h2>Frise chronologique</h2>
       <p class="caption">Choisissez une période pour afficher ses grandes étapes, ou recherchez un événement, un nom ou une date. Vous pouvez aussi passer d'une période à l'autre avec les flèches du clavier.</p>
@@ -263,6 +278,26 @@
             <tr><td lang="ku">azadî</td><td>liberté</td></tr>
             <tr><td lang="ku">çiya</td><td>montagne</td></tr>
             <tr><td lang="ku">welat</td><td>pays</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 class="sub" id="lexique">Petit lexique kurmandji et sorani</h3>
+      <p class="prose">Quelques mots courants dans les deux grandes variétés du kurde. La prononciation indiquée est approximative, à la française. En kurmandji, « e » se prononce comme le « è » de « mère », « ê » comme le « é » de « été », « u » comme le « ou » de « jour », « û » comme un « ou » long, et « ş » comme « ch ».</p>
+      <div class="table-wrap">
+        <table class="words lexique">
+          <caption>Les formes peuvent varier selon les régions.</caption>
+          <thead><tr><th scope="col">Français</th><th scope="col">Kurmandji</th><th scope="col">Sorani</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">bonjour</th><td><span lang="ku">roj baş</span> <small>[roj bâch]</small></td><td><span lang="ckb">ڕۆژ باش</span> <small>[roj bâch]</small></td></tr>
+            <tr><th scope="row">merci</th><td><span lang="ku">spas</span> <small>[spâs]</small></td><td><span lang="ckb">سوپاس</span> <small>[soupâs]</small></td></tr>
+            <tr><th scope="row">oui</th><td><span lang="ku">erê</span> <small>[èré]</small></td><td><span lang="ckb">بەڵێ</span> <small>[balé]</small></td></tr>
+            <tr><th scope="row">non</th><td><span lang="ku">na</span> <small>[na]</small></td><td><span lang="ckb">نەخێر</span> <small>[nakhér]</small></td></tr>
+            <tr><th scope="row">soleil, jour</th><td><span lang="ku">roj</span> <small>[roj]</small></td><td><span lang="ckb">ڕۆژ</span> <small>[roj]</small></td></tr>
+            <tr><th scope="row">femme</th><td><span lang="ku">jin</span> <small>[jine]</small></td><td><span lang="ckb">ژن</span> <small>[jine]</small></td></tr>
+            <tr><th scope="row">vie</th><td><span lang="ku">jiyan</span> <small>[jiyân]</small></td><td><span lang="ckb">ژیان</span> <small>[jiyân]</small></td></tr>
+            <tr><th scope="row">liberté</th><td><span lang="ku">azadî</span> <small>[âzâdi]</small></td><td><span lang="ckb">ئازادی</span> <small>[âzâdi]</small></td></tr>
+            <tr><th scope="row">maison</th><td><span lang="ku">mal</span> <small>[mâl]</small></td><td><span lang="ckb">ماڵ</span> <small>[mâl]</small></td></tr>
+            <tr><th scope="row">eau</th><td><span lang="ku">av</span> <small>[av]</small></td><td><span lang="ckb">ئاو</span> <small>[âw]</small></td></tr>
           </tbody>
         </table>
       </div>
@@ -445,20 +480,40 @@
 
     <section id="quiz" class="section">
       <h2>Quiz</h2>
-      <p class="caption">Dix questions pour vérifier ce que vous avez retenu. Une seule réponse est juste à chaque fois.</p>
+      <p class="caption">Huit quiz thématiques et un quiz mélangé, soit 80 questions. Choisissez un niveau, puis un quiz. L'ordre des questions et des réponses change à chaque partie, et votre meilleur score est gardé sur votre appareil.</p>
       <div class="quiz" id="quiz-box">
-        <div class="quiz-progress" aria-hidden="true"><span id="quiz-bar"></span></div>
-        <p class="quiz-step" id="quiz-step"></p>
-        <h3 id="quiz-question" tabindex="-1"></h3>
-        <div class="quiz-options" id="quiz-options" role="group" aria-labelledby="quiz-question"></div>
-        <p class="quiz-feedback" id="quiz-feedback" role="status" aria-live="polite"></p>
-        <div class="quiz-actions">
-          <button type="button" class="btn btn-small btn-solid" id="quiz-next" hidden>Question suivante →</button>
-          <button type="button" class="btn btn-small btn-solid" id="quiz-restart" hidden>Recommencer le quiz</button>
+        <div id="quiz-menu">
+          <fieldset class="quiz-levels">
+            <legend>Niveau</legend>
+            <label><input type="radio" name="quiz-level" value="0" checked> Tous</label>
+            <label><input type="radio" name="quiz-level" value="1"> Facile</label>
+            <label><input type="radio" name="quiz-level" value="2"> Moyen</label>
+            <label><input type="radio" name="quiz-level" value="3"> Difficile</label>
+          </fieldset>
+          <ul class="quiz-list" id="quiz-list" aria-label="Choisir un quiz"></ul>
         </div>
-        <p class="quiz-score" id="quiz-score" hidden></p>
+        <div id="quiz-play" hidden>
+          <div class="quiz-play-head">
+            <button type="button" class="btn btn-small" id="quiz-back">← Tous les quiz</button>
+            <p class="quiz-name" id="quiz-title"></p>
+          </div>
+          <div class="quiz-progress" aria-hidden="true"><span id="quiz-bar"></span></div>
+          <p class="quiz-step" id="quiz-step"></p>
+          <h3 id="quiz-question" tabindex="-1"></h3>
+          <div class="quiz-options" id="quiz-options" role="group" aria-labelledby="quiz-question"></div>
+          <p class="quiz-feedback" id="quiz-feedback" role="status" aria-live="polite"></p>
+          <div class="quiz-actions">
+            <button type="button" class="btn btn-small btn-solid" id="quiz-next" hidden>Question suivante →</button>
+          </div>
+          <div class="quiz-result" id="quiz-result" hidden>
+            <p class="quiz-score" id="quiz-score" role="status" aria-live="polite"></p>
+            <div class="quiz-actions">
+              <button type="button" class="btn btn-small btn-solid" id="quiz-restart" hidden>Rejouer ce quiz</button>
+            </div>
+          </div>
+        </div>
       </div>
-      <noscript><p>Le quiz nécessite JavaScript.</p></noscript>
+      <noscript><p>Les quiz nécessitent JavaScript.</p></noscript>
     </section>
 
     <section id="sources" class="section section-alt">
@@ -532,9 +587,10 @@
 
   <a class="to-top" id="to-top" href="#haut" aria-label="Retour en haut de la page" hidden>↑</a>
 
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-  <script src="data.js"></script>
-  <script src="app.js"></script>
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script defer src="data.js"></script>
+  <script defer src="quiz-data.js"></script>
+  <script defer src="app.js"></script>
   <script data-goatcounter="https://histoirekurde.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
