@@ -801,3 +801,119 @@ html { scroll-padding-bottom: calc(var(--tab-h) + 16px + env(safe-area-inset-bot
   .page-hero .lead { font-size: 1.02rem; line-height: 1.6; margin-bottom: 14px; }
 }
 .section:has(> h2.sr-only:first-child) { padding-top: 36px; }
+
+/* =====================================================================
+   MA-8f : fond animé et stickers
+   ===================================================================== */
+
+/* Fond animé : quatre halos colorés qui dérivent lentement (transform uniquement) */
+.ambient { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; contain: strict; }
+.blob { position: absolute; border-radius: 50%; will-change: transform; background: radial-gradient(circle at center, var(--blob-c) 0%, var(--blob-m) 38%, transparent 70%); }
+.blob-a { --blob-c: rgba(34, 139, 84, .42); --blob-m: rgba(34, 139, 84, .18); width: 78vmax; height: 78vmax; left: -26vmax; top: -22vmax; animation: blob-drift-a 34s ease-in-out infinite alternate; }
+.blob-b { --blob-c: rgba(242, 179, 22, .46); --blob-m: rgba(242, 179, 22, .2); width: 70vmax; height: 70vmax; right: -24vmax; top: 8vmax; animation: blob-drift-b 40s ease-in-out infinite alternate; }
+.blob-c { --blob-c: rgba(214, 48, 49, .30); --blob-m: rgba(214, 48, 49, .12); width: 66vmax; height: 66vmax; left: 8vmax; bottom: -30vmax; animation: blob-drift-c 46s ease-in-out infinite alternate; }
+.blob-d { --blob-c: rgba(31, 138, 76, .30); --blob-m: rgba(242, 179, 22, .14); width: 54vmax; height: 54vmax; right: 4vmax; bottom: -18vmax; animation: blob-drift-d 38s ease-in-out infinite alternate; }
+@keyframes blob-drift-a { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(22vmax, 16vmax, 0) scale(1.18); } }
+@keyframes blob-drift-b { from { transform: translate3d(0, 0, 0) scale(1.1); } to { transform: translate3d(-20vmax, 22vmax, 0) scale(.92); } }
+@keyframes blob-drift-c { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(24vmax, -18vmax, 0) scale(1.2); } }
+@keyframes blob-drift-d { from { transform: translate3d(0, 0, 0) scale(.95); } to { transform: translate3d(-18vmax, -20vmax, 0) scale(1.15); } }
+
+/* Le fond de page passe sur <html> pour que les halos (z-index -1) restent visibles derrière le contenu */
+html { background: var(--bg); }
+body { background: transparent; }
+
+/* Les sections alternées laissent transparaître le fond */
+.section-alt { background: linear-gradient(180deg, rgba(243, 236, 221, .5), rgba(251, 247, 239, .3)); }
+:root[data-theme="dark"] .blob-a { --blob-c: rgba(36, 150, 92, .40); --blob-m: rgba(36, 150, 92, .16); }
+:root[data-theme="dark"] .blob-b { --blob-c: rgba(242, 179, 22, .26); --blob-m: rgba(242, 179, 22, .10); }
+:root[data-theme="dark"] .blob-c { --blob-c: rgba(214, 58, 64, .30); --blob-m: rgba(214, 58, 64, .12); }
+:root[data-theme="dark"] .blob-d { --blob-c: rgba(31, 138, 76, .30); --blob-m: rgba(242, 179, 22, .10); }
+:root[data-theme="dark"] .section-alt { background: linear-gradient(180deg, rgba(26, 33, 28, .55), rgba(18, 22, 20, .3)); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .blob-a { --blob-c: rgba(36, 150, 92, .40); --blob-m: rgba(36, 150, 92, .16); }
+  :root:not([data-theme="light"]) .blob-b { --blob-c: rgba(242, 179, 22, .26); --blob-m: rgba(242, 179, 22, .10); }
+  :root:not([data-theme="light"]) .blob-c { --blob-c: rgba(214, 58, 64, .30); --blob-m: rgba(214, 58, 64, .12); }
+  :root:not([data-theme="light"]) .blob-d { --blob-c: rgba(31, 138, 76, .30); --blob-m: rgba(242, 179, 22, .10); }
+  :root:not([data-theme="light"]) .section-alt { background: linear-gradient(180deg, rgba(26, 33, 28, .55), rgba(18, 22, 20, .3)); }
+}
+
+/* Stickers */
+.sticker { position: absolute; z-index: 2; display: block; width: 56px; height: 56px; pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .28)); }
+.sticker img { display: block; width: 100%; height: 100%; transition: transform .2s ease; }
+.sticker:hover img { transform: scale(1.12) rotate(-6deg); }
+.sticker:active img { animation: sticker-pop .55s cubic-bezier(.3, 1.6, .5, 1); }
+.sticker img.tapped { animation: sticker-pop .55s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes sticker-pop { 0% { transform: scale(1) rotate(0); } 30% { transform: scale(1.3) rotate(-14deg); } 60% { transform: scale(.92) rotate(10deg); } 100% { transform: scale(1) rotate(0); } }
+
+@keyframes st-float { 0%, 100% { transform: translate3d(0, 0, 0) rotate(-4deg); } 50% { transform: translate3d(0, -12px, 0) rotate(4deg); } }
+@keyframes st-float2 { 0%, 100% { transform: translate3d(0, 0, 0) rotate(6deg); } 50% { transform: translate3d(6px, -9px, 0) rotate(-3deg); } }
+@keyframes st-bob { 0%, 100% { transform: translate3d(0, 0, 0) scale(1); } 50% { transform: translate3d(0, -9px, 0) scale(1.04); } }
+@keyframes st-sway { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(9deg); } }
+@keyframes st-spin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+@keyframes st-spin-slow { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+@keyframes st-twinkle { 0%, 100% { transform: scale(.85) rotate(0); opacity: .75; } 50% { transform: scale(1.12) rotate(20deg); opacity: 1; } }
+.m-float { animation: st-float 6s ease-in-out infinite; }
+.m-float2 { animation: st-float2 7.5s ease-in-out infinite; }
+.m-bob { animation: st-bob 4.6s ease-in-out infinite; }
+.m-sway { animation: st-sway 5.2s ease-in-out infinite; transform-origin: 50% 90%; }
+.m-spin { animation: st-spin 40s linear infinite; }
+.m-spin-slow { animation: st-spin-slow 90s linear infinite; }
+.m-twinkle { animation: st-twinkle 3.2s ease-in-out infinite; }
+
+/* Accueil : stickers du grand en-tête, sur les bords, loin du texte */
+.st-home-the { display: none; }
+@media (max-width: 859px) {
+  /* Sur iPhone, les stickers de l'accueil forment une rangée sous les chiffres clés */
+  .home-hero .hero-inner { padding-bottom: 112px; }
+  .st-home-flamme { left: 22px; top: auto; bottom: 22px; width: 48px; height: 48px; }
+  .st-home-grenade { left: calc(50% - 24px); right: auto; top: auto; bottom: 22px; width: 46px; height: 46px; }
+  .st-home-montagnes { right: 22px; bottom: 16px; width: 76px; height: 76px; }
+}
+@media (min-width: 860px) {
+  .st-home-montagnes { right: 9%; bottom: 12%; width: 120px; height: 120px; }
+  .st-home-flamme { right: 4%; top: 62%; width: 64px; height: 64px; }
+  .st-home-grenade { right: 24%; bottom: 8%; width: 58px; height: 58px; }
+  .st-home-the { display: block; right: 2.5%; top: 5%; width: 54px; height: 54px; }
+}
+@media (min-width: 860px) and (max-width: 1199px) { .st-home-the { display: none; } }
+
+/* En-têtes des pages : stickers à droite, dans la zone libre */
+.st-hero-a { top: 14px; right: 12px; width: 46px; height: 46px; }
+.st-hero-b { bottom: 16px; right: 18px; width: 52px; height: 52px; }
+.st-hero-c { top: 70px; right: 64px; width: 34px; height: 34px; }
+@media (max-width: 719px) {
+  .page-hero-inner { padding-right: 76px; }
+  .st-hero-a { top: 58px; right: 14px; width: 44px; height: 44px; }
+  .st-hero-b { bottom: 18px; right: 14px; width: 46px; height: 46px; }
+  .st-hero-c { top: 118px; right: 16px; width: 30px; height: 30px; }
+}
+@media (min-width: 720px) {
+  .page-hero .page-hero-inner { padding-right: 300px; }
+  .page-hero .st-hero-a { right: max(9%, 28px); }
+  .st-hero-a { top: 26px; right: 9%; width: 72px; height: 72px; }
+  .st-hero-b { bottom: 28px; right: 4%; width: 84px; height: 84px; }
+  .st-hero-c { top: 34%; right: 19%; width: 44px; height: 44px; }
+}
+
+/* Stickers dans les marges des sections : seulement quand il y a de la place sur les côtés */
+.st-margin { display: none; }
+.section { position: relative; }
+/* position calculée depuis le centre : vaut aussi pour les sections pleine largeur (.section-alt) */
+@media (min-width: 1300px) {
+  .st-margin { display: block; width: 78px; height: 78px; top: 64px; left: calc(50% + 532px); }
+  main > .section:nth-of-type(even) .st-margin, .section-alt .st-margin { left: auto; right: calc(50% + 532px); }
+  .section-alt .st-margin { top: 72px; }
+}
+@media (min-width: 1500px) { .st-margin { width: 92px; height: 92px; left: calc(50% + 548px); } main > .section:nth-of-type(even) .st-margin, .section-alt .st-margin { right: calc(50% + 548px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .blob, .sticker, .sticker img, .sticker img.tapped { animation: none !important; }
+  .sticker:hover img { transform: none; }
+}
+/* Petits écrans (≤ 359 px) : la barre du haut se resserre pour éviter tout débordement horizontal */
+@media (max-width: 359px) {
+  .topbar-inner { padding-left: 12px; padding-right: 8px; gap: 8px; }
+  .topbar .brand { font-size: 1rem; gap: 7px; }
+  .topbar .nav-tools { gap: 6px; }
+  .topbar .tool-btn { width: 40px; height: 40px; }
+}

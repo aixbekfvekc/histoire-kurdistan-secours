@@ -832,6 +832,20 @@
     Array.prototype.forEach.call(items, function (n) { n.classList.add("reveal"); io.observe(n); });
   })();
 
+  // ---- Stickers : petit rebond au toucher (le survol est géré en CSS) ----
+  document.addEventListener("pointerdown", function (e) {
+    var st = e.target && e.target.closest ? e.target.closest(".sticker") : null;
+    if (!st || reduceMotion) return;
+    var img = st.querySelector("img");
+    if (!img) return;
+    img.classList.remove("tapped");
+    void img.offsetWidth;
+    img.classList.add("tapped");
+  }, { passive: true });
+  document.addEventListener("animationend", function (e) {
+    if (e.target && e.target.classList && e.target.classList.contains("tapped")) e.target.classList.remove("tapped");
+  });
+
   var nav = document.getElementById("nav");
   var pageToc = document.getElementById("page-toc");
   var toTop = document.getElementById("to-top");
