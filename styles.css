@@ -569,3 +569,14 @@ input[type="search"] { width: 100%; font: inherit; font-size: 1rem; padding: 10p
 #quiz-play, #timeline { touch-action: pan-y pinch-zoom; }
 .carousel-dots { flex-wrap: nowrap; max-width: none; gap: 5px; }
 .carousel-dot { width: 7px; height: 7px; }
+
+/* ===== Ajouts MA-8d : cuisine, musique, patrimoine ===== */
+.ku-name { display: block; font-family: var(--sans); font-size: .85rem; font-weight: 500; color: var(--muted); margin-top: 2px; }
+.card .meta { margin-top: 10px; font-size: .9rem; color: var(--muted); }
+.recipe { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--gold); border-radius: var(--radius); padding: 18px 20px; margin-top: 12px; box-shadow: var(--shadow); }
+.recipe-cols { display: grid; gap: 12px 28px; }
+.recipe h4 { margin: 8px 0; color: var(--green-dark); font-family: var(--sans); font-size: 1rem; }
+@media (min-width: 720px) { .recipe-cols { grid-template-columns: 1fr 1.3fr; } }
+.proverbs td[lang="ku"] { font-weight: 600; }
+:root[data-theme="dark"] .recipe h4 { color: #d8ecdc; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .recipe h4 { color: #d8ecdc; } }

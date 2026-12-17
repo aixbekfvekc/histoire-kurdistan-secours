@@ -96,4 +96,16 @@ const QUIZZES = [
     { q: "Quel secrétaire général du Parti démocratique du Kurdistan d'Iran est assassiné à Vienne en 1989 ?", o: ["Abdul Rahman Ghassemlou", "Qazi Muhammad", "Jalal Talabani"], n: 3, e: "Ghassemlou est tué lors de négociations avec des émissaires iraniens." },
     { q: "Qui publie en 1898 le premier numéro du journal Kurdistan ?", o: ["Miqdad Midhat Bedir Khan", "Ehmedê Xanî", "Idris de Bitlis"], n: 3, e: "Le journal est publié au Caire, puis dans plusieurs villes d'exil." },
   ] },
+  { id: "cuisine-musique", icon: "🍽️", title: "Cuisine, musique et traditions", desc: "Plats, instruments, artisanat et proverbes", questions: [
+    { q: "Comment appelle-t-on en kurde la boisson à base de yaourt, d'eau et de sel ?", o: ["Mastaw", "Çay", "Biryanî"], n: 1, e: "Le yaourt se dit mast en kurde ; la version fermentée de cette boisson est appelée dew." },
+    { q: "Quel plat cuit au four réunit aubergines, poivrons, courgettes et pommes de terre dans une sauce tomate ?", o: ["Tepsî", "Kade", "Kelane"], n: 2, e: "Le tepsî est disposé dans un grand plateau, d'où son nom." },
+    { q: "Comment appelle-t-on le riz en kurde ?", o: ["Birinç", "Sawar", "Nan"], n: 1, e: "Nan désigne le pain, et sawar le boulgour traditionnel." },
+    { q: "Comment s'appellent les boulettes de boulgour farcies de viande ?", o: ["Kutilk", "Mastaw", "Gilûl"], n: 2, e: "Les kutilk, aussi appelés kube, peuvent être servis dans une soupe." },
+    { q: "Quel instrument à cordes est considéré comme sacré dans le yârsânisme ?", o: ["Le tembûr", "Le dahol", "La zirne"], n: 1, e: "Le tembûr est utilisé lors des cérémonies yârsân, et les fidèles le vénèrent comme un objet sacré." },
+    { q: "Quel instrument à vent à anche double accompagne presque toujours le dahol lors des mariages et des fêtes ?", o: ["La zirne", "Le bilûr", "Le ney"], n: 1, e: "Le duo dahol-zirne accompagne les danses collectives, les mariages et Newroz." },
+    { q: "Comment appelle-t-on les conteurs-chanteurs qui transmettent oralement la mémoire kurde ?", o: ["Les dengbêj", "Les peshmergas", "Les émirs"], n: 1, e: "Leur art, le dengbêjî, a permis de conserver la mémoire collective." },
+    { q: "Quel groupe familial kurde est originaire de Sanandaj, en Iran ?", o: ["Les Kamkars", "Les Bedir Khan", "Les Barzani"], n: 2, e: "Les Kamkars sont sept frères et une sœur, originaires de Sanandaj." },
+    { q: "Comment s'appellent les chaussures traditionnelles fabriquées à la main, notamment dans le Hawraman ?", o: ["Klaş", "Kofi", "Şepik"], n: 3, e: "Des artisans du Hawraman perpétuent la tradition des klaş." },
+    { q: "Que signifie le proverbe « Qencî, nayê jibîrkirin » ?", o: ["La bonté ne s'oublie pas", "Le monde va par tours", "L'amitié est pour le jour sombre"], n: 2, e: "Ce proverbe kurmandji rappelle qu'un bienfait reste en mémoire." },
+  ] },
 ];
