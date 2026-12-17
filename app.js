@@ -26,8 +26,10 @@
     return !!(darkQuery && darkQuery.matches);
   }
   function updateThemeBtn() {
-    if (!themeBtn) return;
     var dark = effectiveDark();
+    var zm = document.getElementById("zoomment");
+    if (zm) zm.setAttribute("data-theme", dark ? "dark" : "light");
+    if (!themeBtn) return;
     themeBtn.setAttribute("aria-pressed", dark ? "true" : "false");
     themeBtn.setAttribute("aria-label", dark ? "Activer le mode clair" : "Activer le mode sombre");
     themeBtn.classList.toggle("is-dark", dark);
@@ -853,6 +855,10 @@
     openers.forEach(function (b) { b.addEventListener("click", function () { isOpen() ? close() : open(); }); });
     closeB.addEventListener("click", close);
     backdrop.addEventListener("click", close);
+    sheet.addEventListener("click", function (e) {
+      var a = e.target && e.target.closest ? e.target.closest("a") : null;
+      if (a && isOpen()) close();
+    });
     document.addEventListener("keydown", function (e) {
       if (!isOpen()) return;
       if (e.key === "Escape") { close(); return; }

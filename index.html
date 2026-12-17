@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at https://translate.google.com https://translate.googleapis.com; style-src 'self' https://fonts.googleapis.com https://www.gstatic.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://histoirekurde.goatcounter.com https://www.gstatic.com https://translate.googleapis.com https://www.google.com https://translate.google.com; connect-src 'self' https://histoirekurde.goatcounter.com https://translate-pa.googleapis.com https://translate.googleapis.com; frame-src 'self' https://translate.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.zoomment.com https://gc.zgo.at https://translate.google.com https://translate.googleapis.com; style-src 'self' https://fonts.googleapis.com 'unsafe-inline' https://www.gstatic.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.gravatar.com https://histoirekurde.goatcounter.com https://www.gstatic.com https://translate.googleapis.com https://www.google.com https://translate.google.com; connect-src 'self' https://api.zoomment.com https://histoirekurde.goatcounter.com https://translate-pa.googleapis.com https://translate.googleapis.com; frame-src 'self' https://translate.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
   <script src="redirect.js"></script>
   <script src="theme.js"></script>
   <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -218,6 +218,18 @@
         <a class="btn" href="jeux.html">🎮 Essayer les mini-jeux</a>
       </div>
     </section>
+
+    <section id="commentaires" class="section section-alt comments-section" aria-labelledby="commentaires-titre">
+      <div class="comments-head">
+        <p class="du-jour-eyebrow">💬 Communauté</p>
+        <h2 id="commentaires-titre">Espace commentaires</h2>
+        <p class="prose">Une question, un mot d'encouragement, une précision historique ou un sujet que vous aimeriez voir ajouté ? Laissez un message ci-dessous : il suffit d'indiquer un prénom (ou pseudo) et un e-mail, sans créer de compte. Merci de rester bienveillant et respectueux.</p>
+      </div>
+      <div class="comments-card">
+        <div id="zoomment" data-theme="light" data-language="fr" data-emotions="❤️,☀️,🔥,👏" data-gravatar="identicon"></div>
+        <noscript><p class="comments-noscript">Activez JavaScript pour lire et publier des commentaires.</p></noscript>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
@@ -234,6 +246,7 @@
         <a href="quiz.html">Quiz</a>
         <a href="jeux.html">Jeux</a>
         <a href="glossaire-sources.html">Glossaire et sources</a>
+        <a href="#commentaires">Commentaires</a>
       </nav>
       <p>Site informatif · © <span id="year">2026</span> · <a href="#haut">Retour en haut ↑</a></p>
     </div>
@@ -266,11 +279,13 @@
       <li><a href="quiz.html"><span class="sheet-emoji" aria-hidden="true">🎯</span><span><strong>Quiz</strong><small>9 quiz, 90 questions, trois niveaux</small></span></a></li>
       <li><a href="jeux.html"><span class="sheet-emoji" aria-hidden="true">🎮</span><span><strong>Jeux</strong><small>Memory, défi géo, frise à ordonner et mot mystère</small></span></a></li>
       <li><a href="glossaire-sources.html"><span class="sheet-emoji" aria-hidden="true">📚</span><span><strong>Glossaire et sources</strong><small>Mots clés expliqués et 64 sources</small></span></a></li>
+      <li><a href="#commentaires"><span class="sheet-emoji" aria-hidden="true">💬</span><span><strong>Espace commentaires</strong><small>Laisser un message ou une question</small></span></a></li>
     </ul>
   </div>
 
   <script defer src="facts.js"></script>
   <script defer src="jour-data.js"></script>
+  <script defer src="https://cdn.zoomment.com/zoomment.min.js"></script>
   <script defer src="app.js"></script>
   <script defer src="lang.js"></script>
   <script data-goatcounter="https://histoirekurde.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
