@@ -45,7 +45,9 @@
   });
   if (darkQuery && darkQuery.addEventListener) darkQuery.addEventListener("change", updateThemeBtn);
 
-  // ---- Timeline ----
+  // ---- Timeline (page histoire.html) ----
+  (function initTimeline() {
+  if (!document.getElementById("periods") || typeof PERIODS === "undefined") return;
   var periodsEl = document.getElementById("periods");
   var titleEl = document.getElementById("period-title");
   var countEl = document.getElementById("period-count");
@@ -162,8 +164,10 @@
     TABS.forEach(function (p, i) { if (p.value === periodValue) idx = i; });
     showPeriod(idx, false);
     var items = timelineEl.querySelectorAll("li");
+    function squash(t) { return norm(t).replace(/[^a-z0-9]/g, ""); }
+    var want = squash(title);
     for (var i = 0; i < items.length; i++) {
-      if (items[i].textContent.indexOf(title) > -1) {
+      if (squash(items[i].textContent).indexOf(want) > -1) {
         items[i].classList.add("flash");
         items[i].scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
         (function (it) { setTimeout(function () { it.classList.remove("flash"); }, 2500); })(items[i]);
@@ -172,7 +176,16 @@
     }
   };
 
-  // ---- Map ----
+  onSwipe(document.getElementById("timeline"), function (dir, target) {
+    if (target && target.closest && target.closest(".swipe-track")) return;
+    var n = currentIndex + dir;
+    if (n >= 0 && n < TABS.length) { showPeriod(n, false); tabs[n].focus({ preventScroll: true }); }
+  });
+  })();
+
+  // ---- Carte (page carte.html) ----
+  (function initMap() {
+  if (!document.getElementById("place-list") || typeof PLACES === "undefined") return;
   var listEl = document.getElementById("place-list");
   var nameEl = document.getElementById("place-name");
   var countryEl = document.getElementById("place-country");
@@ -275,6 +288,8 @@
     mapEl.textContent = "La carte n'a pas pu être chargée. Choisissez une ville dans la liste pour voir ses informations.";
   }
   selectPlace(selected, false);
+  window.hkSelectPlace = function (id) { applyCountryFilter(""); selectPlace(id, true); };
+  })();
 
   // ---- Glossaire : filtre ----
   var glossFilter = document.getElementById("gloss-filter");
@@ -458,7 +473,46 @@
     renderList();
   })();
 
-  // ---- Recherche sur la page ----
+  // ---- Recherche sur tout le site (index chargé à la demande) ----
+  var PAGE = (document.body && document.body.getAttribute("data-page")) || "index.html";
+  function pageHref(p) { return p === "index.html" ? "./" : p; }
+  function entryUrl(e) {
+    if (e.e) return "histoire.html?evt=" + encodeURIComponent(e.e[0]) + "&titre=" + encodeURIComponent(e.e[1]) + "#frise";
+    if (e.l) return "carte.html?lieu=" + encodeURIComponent(e.l) + "#carte";
+    return pageHref(e.p) + "?trouver=" + encodeURIComponent(e.k) + (e.a ? "#" + e.a : "");
+  }
+  function flashNode(node) {
+    node.classList.add("flash");
+    setTimeout(function () { node.classList.remove("flash"); }, 2600);
+  }
+  function handleDeepLink() {
+    var params = new URLSearchParams(window.location.search);
+    var evt = params.get("evt"), lieu = params.get("lieu"), trouver = params.get("trouver");
+    if (evt && window.hkShowEvent) { window.hkShowEvent(evt, params.get("titre") || ""); return true; }
+    if (lieu && window.hkSelectPlace) {
+      window.hkSelectPlace(lieu);
+      var c = document.getElementById("carte");
+      if (c) c.scrollIntoView({ behavior: "auto" });
+      return true;
+    }
+    if (trouver) {
+      var k = norm(trouver).trim();
+      var nodes = document.querySelectorAll("main p, main li, main dd, main dt, main h3, main h4, main td");
+      var best = null;
+      Array.prototype.forEach.call(nodes, function (n) {
+        if (norm(n.textContent.replace(/\s+/g, " ")).indexOf(k) === -1) return;
+        if (!best || n.textContent.length < best.textContent.length) best = n;
+      });
+      if (best) {
+        best.scrollIntoView({ behavior: "auto", block: "center", inline: "center" });
+        flashNode(best);
+        return true;
+      }
+    }
+    return false;
+  }
+  window.hkHandleDeepLink = handleDeepLink;
+
   (function initSearch() {
     var toggle = document.getElementById("search-toggle");
     var panel = document.getElementById("search-panel");
@@ -469,91 +523,66 @@
     var form = document.getElementById("search-form");
     if (!toggle || !panel || !input) return;
     form.addEventListener("submit", function (e) { e.preventDefault(); });
-
-    function open() { panel.hidden = false; toggle.setAttribute("aria-expanded", "true"); input.focus(); }
+    var loaded = false, loading = false;
+    function load(cb) {
+      if (loaded || typeof SEARCH_INDEX !== "undefined") { loaded = true; cb(); return; }
+      if (loading) return;
+      loading = true;
+      status.textContent = "Chargement de l'index de recherche…";
+      var s = document.createElement("script");
+      s.src = "search-index.js";
+      s.addEventListener("load", function () {
+        loading = false; loaded = true;
+        SEARCH_INDEX.forEach(function (e) { e.n = norm(e.w + " " + e.t); });
+        status.textContent = "";
+        cb();
+      });
+      s.addEventListener("error", function () { loading = false; status.textContent = "La recherche n'a pas pu être chargée. Réessayez."; });
+      document.head.appendChild(s);
+    }
+    function open() { panel.hidden = false; toggle.setAttribute("aria-expanded", "true"); input.focus(); load(run); }
     function close() { panel.hidden = true; toggle.setAttribute("aria-expanded", "false"); toggle.focus(); }
     toggle.addEventListener("click", function () { panel.hidden ? open() : close(); });
     closeB.addEventListener("click", close);
     panel.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
-
-    function sectionName(node) {
-      var s = node.closest("section, header");
-      if (!s) return "";
-      var h = s.querySelector("h2, h1");
-      return h ? h.textContent : "";
-    }
     function snippet(text, q) {
       var t = text.replace(/\s+/g, " ").trim();
       var pos = norm(t).indexOf(q);
       var start = Math.max(0, pos - 50);
       return (start > 0 ? "…" : "") + t.slice(start, start + 150) + (t.length > start + 150 ? "…" : "");
     }
-    function flash(node) {
-      node.classList.add("flash");
-      setTimeout(function () { node.classList.remove("flash"); }, 2500);
-    }
-    function go(node) {
-      panel.hidden = true; toggle.setAttribute("aria-expanded", "false");
-      node.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
-      flash(node);
-    }
     function run() {
+      if (!loaded) return;
       var q = norm(input.value).trim();
       results.innerHTML = "";
       if (q.length < 2) { status.textContent = q ? "Tapez au moins 2 caractères." : ""; return; }
-      var found = [];
-      // sections statiques
-      var sel = "main p, main li, main dd, main dt, main h3, main td, main article";
-      var nodes = document.querySelectorAll(sel);
-      var seen = [];
-      Array.prototype.forEach.call(nodes, function (n) {
-        if (n.closest("#timeline, #quiz-box, #place-list, .search-results")) return;
-        if (n.tagName === "ARTICLE") return;
-        var t = n.textContent;
-        if (norm(t).indexOf(q) === -1) return;
-        // éviter les doublons parent/enfant
-        if (seen.some(function (s) { return s.contains(n) || n.contains(s); })) return;
-        seen.push(n);
-        found.push({ node: n, where: sectionName(n), text: snippet(t, q) });
+      var here = [], other = [];
+      SEARCH_INDEX.forEach(function (e) {
+        if (e.n.indexOf(q) === -1) return;
+        (e.p === PAGE ? here : other).push(e);
       });
-      // frise (données)
-      PERIODS.forEach(function (p) {
-        (EVENTS[p.value] || []).forEach(function (ev) {
-          if (norm(ev.title + " " + ev.detail).indexOf(q) > -1) {
-            found.push({ period: p.value, title: ev.title, where: "Frise · " + p.label, text: snippet(ev.title + ". " + ev.detail, q) });
-          }
-        });
-      });
-      // villes
-      PLACES.forEach(function (p) {
-        if (norm(p.label + " " + p.detail).indexOf(q) > -1) found.push({ place: p.id, where: "Carte", text: p.label + " — " + p.detail });
-      });
-      status.textContent = found.length ? found.length + " résultat" + (found.length > 1 ? "s" : "") : "Aucun résultat.";
-      found.slice(0, 30).forEach(function (f) {
+      var found = here.concat(other);
+      status.textContent = found.length ? found.length + " résultat" + (found.length > 1 ? "s" : "") + " sur le site" : "Aucun résultat.";
+      found.slice(0, 40).forEach(function (f) {
         var li = document.createElement("li");
-        var b = el("button", "search-result");
-        b.type = "button";
-        b.appendChild(el("span", "search-where", f.where));
-        b.appendChild(el("span", "search-text", f.text));
-        b.addEventListener("click", function () {
-          if (f.period) {
-            panel.hidden = true; toggle.setAttribute("aria-expanded", "false");
-            window.hkShowEvent(f.period, f.title);
-          } else if (f.place) {
-            panel.hidden = true; toggle.setAttribute("aria-expanded", "false");
-            applyCountryFilter("");
-            selectPlace(f.place, true);
-            document.getElementById("carte").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
-          } else go(f.node);
+        var a = el("a", "search-result");
+        a.href = entryUrl(f);
+        a.appendChild(el("span", "search-where", (f.p === PAGE ? "Cette page" : f.pn) + " · " + f.w));
+        a.appendChild(el("span", "search-text", snippet(f.t, q)));
+        a.addEventListener("click", function (ev) {
+          if (f.p !== PAGE) return;
+          ev.preventDefault();
+          panel.hidden = true; toggle.setAttribute("aria-expanded", "false");
+          try { window.history.replaceState(null, "", a.getAttribute("href")); } catch (err) {}
+          handleDeepLink();
         });
-        li.appendChild(b);
+        li.appendChild(a);
         results.appendChild(li);
       });
-      if (found.length > 30) status.textContent += " (30 premiers affichés)";
+      if (found.length > 40) status.textContent += " (40 premiers affichés)";
     }
-    input.addEventListener("input", run);
+    input.addEventListener("input", function () { load(run); });
   })();
-
 
   // ---- Le saviez-vous ? (carrousel à balayage) ----
   (function initDyk() {
@@ -616,7 +645,8 @@
     var btn = document.getElementById("share-btn");
     var status = document.getElementById("share-status");
     if (!btn) return;
-    var url = "https://histoirekurde.fr/";
+    var canon = document.querySelector('link[rel="canonical"]');
+    var url = canon ? canon.href : window.location.href;
     var canShare = typeof navigator.share === "function";
     var canCopy = !!(navigator.clipboard && navigator.clipboard.writeText);
     if (!canShare && !canCopy) return;
@@ -625,7 +655,7 @@
     btn.addEventListener("click", function () {
       status.textContent = "";
       if (canShare) {
-        navigator.share({ title: document.title, text: "Histoire du Kurdistan : des origines à 2026", url: url }).catch(function () {});
+        navigator.share({ title: document.title, text: document.querySelector('meta[name="description"]') ? document.querySelector('meta[name="description"]').content : "Histoire du Kurdistan", url: url }).catch(function () {});
       } else {
         navigator.clipboard.writeText(url).then(function () { status.textContent = "Lien copié : " + url; }, function () { status.textContent = "Copie impossible. Adresse du site : " + url; });
       }
@@ -746,24 +776,75 @@
     if (dir === 1 && nextB && !nextB.hidden) nextB.click();
   });
 
-  onSwipe(document.getElementById("timeline"), function (dir, target) {
-    if (target && target.closest && target.closest(".swipe-track")) return;
-    var n = currentIndex + dir;
-    if (n >= 0 && n < TABS.length) { showPeriod(n, false); tabs[n].focus({ preventScroll: true }); }
-  });
 
-  // ---- Navigation : section active, ombre, retour en haut, progression ----
+  // ---- Menu (iPhone), sommaire de page, barre du haut, progression, retour en haut ----
+  (function initMenu() {
+    var sheet = document.getElementById("menu-sheet");
+    var backdrop = document.getElementById("menu-backdrop");
+    var closeB = document.getElementById("menu-close");
+    var openers = Array.prototype.slice.call(document.querySelectorAll("[data-menu-open]"));
+    if (!sheet || !openers.length) return;
+    var last = null, hideTimer = null;
+    function isOpen() { return !sheet.hidden && sheet.classList.contains("open"); }
+    function open() {
+      clearTimeout(hideTimer);
+      last = document.activeElement;
+      sheet.hidden = false; backdrop.hidden = false;
+      void sheet.offsetWidth;
+      sheet.classList.add("open"); backdrop.classList.add("open");
+      root.classList.add("menu-open");
+      openers.forEach(function (b) { b.setAttribute("aria-expanded", "true"); });
+      closeB.focus();
+    }
+    function close() {
+      sheet.classList.remove("open"); backdrop.classList.remove("open");
+      root.classList.remove("menu-open");
+      openers.forEach(function (b) { b.setAttribute("aria-expanded", "false"); });
+      hideTimer = setTimeout(function () { sheet.hidden = true; backdrop.hidden = true; }, reduceMotion ? 0 : 240);
+      if (last && last.focus) last.focus({ preventScroll: true });
+    }
+    openers.forEach(function (b) { b.addEventListener("click", function () { isOpen() ? close() : open(); }); });
+    closeB.addEventListener("click", close);
+    backdrop.addEventListener("click", close);
+    document.addEventListener("keydown", function (e) {
+      if (!isOpen()) return;
+      if (e.key === "Escape") { close(); return; }
+      if (e.key === "Tab") {
+        var f = sheet.querySelectorAll("a, button");
+        var first = f[0], lastF = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); lastF.focus(); }
+        else if (!e.shiftKey && document.activeElement === lastF) { e.preventDefault(); first.focus(); }
+      }
+    });
+    window.addEventListener("pageshow", function () { if (isOpen()) close(); });
+  })();
+
+  (function initReveal() {
+    if (reduceMotion || !("IntersectionObserver" in window)) return;
+    var items = document.querySelectorAll(".section > h2, .section > .prose, .page-card, .hero-stats li, .page-next a");
+    if (!items.length) return;
+    root.classList.add("js-reveal");
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("is-visible"); io.unobserve(en.target); }
+      });
+    }, { rootMargin: "0px 0px -6% 0px" });
+    Array.prototype.forEach.call(items, function (n) { n.classList.add("reveal"); io.observe(n); });
+  })();
+
   var nav = document.getElementById("nav");
+  var pageToc = document.getElementById("page-toc");
   var toTop = document.getElementById("to-top");
   var progressBar = document.getElementById("progress-bar");
-  var links = Array.prototype.slice.call(document.querySelectorAll("#nav-links a"));
-  var sections = links.map(function (a) { return document.querySelector(a.getAttribute("href")); });
+  var links = pageToc ? Array.prototype.slice.call(pageToc.querySelectorAll("a")) : [];
+  var sections = links.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); });
   var yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
   function onScroll() {
     var y = window.scrollY || window.pageYOffset;
     if (nav) nav.classList.toggle("scrolled", y > 8);
+    if (pageToc) pageToc.classList.toggle("stuck", pageToc.getBoundingClientRect().top <= (nav ? nav.offsetHeight : 0) + 1);
     if (progressBar) {
       var max = document.documentElement.scrollHeight - window.innerHeight;
       var pct = max > 0 ? Math.min(100, Math.max(0, (y / max) * 100)) : 0;
@@ -776,12 +857,13 @@
       toTop.setAttribute("aria-hidden", show ? "false" : "true");
       toTop.tabIndex = show ? 0 : -1;
     }
-    var navH = nav ? nav.offsetHeight : 0;
+    if (!links.length) return;
+    var offset = (nav ? nav.offsetHeight : 0) + (pageToc ? pageToc.offsetHeight : 0) + 40;
     var active = -1;
     sections.forEach(function (sec, i) {
-      if (sec && sec.getBoundingClientRect().top - navH - 40 <= 0) active = i;
+      if (sec && sec.getBoundingClientRect().top - offset <= 0) active = i;
     });
-    if ((window.innerHeight + y) >= document.documentElement.scrollHeight - 4) active = sections.length - 1;
+    if ((window.innerHeight + y) >= document.documentElement.scrollHeight - 4 && active > -1) active = sections.length - 1;
     links.forEach(function (a, i) {
       if (i === active) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
     });
@@ -804,4 +886,9 @@
     if (brand) setTimeout(function () { brand.focus({ preventScroll: true }); }, 400);
   });
   onScroll();
+
+  if (window.location.search) {
+    if (document.readyState === "complete") handleDeepLink();
+    else window.addEventListener("load", function () { setTimeout(handleDeepLink, 60); });
+  }
 })();
