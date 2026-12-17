@@ -98,7 +98,7 @@ h3 { font-size: 1.15rem; }
 .dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: var(--c); border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.15); flex: none; }
 .legend { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0; padding: 0; font-size: .85rem; color: var(--muted); }
 .legend li { display: flex; align-items: center; gap: 6px; }
-.city-marker { border-radius: 50%; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.4); }
+.city-marker { width: 18px; height: 18px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.4); }
 .city-marker.selected { box-shadow: 0 0 0 4px rgba(232,169,12,.7), 0 1px 4px rgba(0,0,0,.4); }
 @media (min-width: 860px) {
   .map-layout { grid-template-columns: 2fr 1fr; }
@@ -164,3 +164,10 @@ h3 { font-size: 1.15rem; }
 .to-top { position: fixed; right: calc(16px + env(safe-area-inset-right)); bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 900; width: 46px; height: 46px; border-radius: 50%; background: var(--green-dark); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; text-decoration: none; box-shadow: 0 6px 18px rgba(0,0,0,.25); border: 2px solid var(--gold); opacity: 0; transform: translateY(8px); transition: opacity .2s, transform .2s; pointer-events: none; }
 .to-top.visible { opacity: 1; transform: none; pointer-events: auto; }
 .to-top[hidden] { display: none; }
+
+/* Couleurs par pays (sans style inline, compatible CSP) */
+.dot-turquie, .mk-turquie { --c: #c2410c; }
+.dot-irak, .mk-irak { --c: #15803d; }
+.dot-iran, .mk-iran { --c: #1d4ed8; }
+.dot-syrie, .mk-syrie { --c: #a16207; }
+.mk-turquie, .mk-irak, .mk-iran, .mk-syrie { background: var(--c); }

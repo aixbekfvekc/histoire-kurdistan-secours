@@ -141,7 +141,7 @@
     PLACES.forEach(function (p) {
       var icon = L.divIcon({
         className: "",
-        html: '<div class="city-marker" style="width:18px;height:18px;background:' + COLORS[p.category] + '"></div>',
+        html: '<div class="city-marker mk-' + ({ "Turquie": "turquie", "Irak": "irak", "Iran": "iran", "Syrie": "syrie" }[p.category] || "") + '"></div>',
         iconSize: [18, 18],
         iconAnchor: [9, 9]
       });

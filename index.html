@@ -2,6 +2,8 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self' https://fonts.googleapis.com https://unpkg.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://tile.openstreetmap.org https://unpkg.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Histoire du Kurdistan : des origines à 2026</title>
   <meta name="description" content="Qui sont les Kurdes, où se trouve le Kurdistan, et les grandes étapes de leur histoire, des Mèdes et des dynasties kurdes à Saladin, Sèvres, Mahabad, Halabja et aux bouleversements de 2025 et 2026.">
@@ -93,10 +95,10 @@
           </div>
           <ul class="place-list" id="place-list" aria-label="Choisir une ville"></ul>
           <ul class="legend" aria-label="Légende">
-            <li><span class="dot" style="--c:#c2410c"></span>Turquie</li>
-            <li><span class="dot" style="--c:#15803d"></span>Irak</li>
-            <li><span class="dot" style="--c:#1d4ed8"></span>Iran</li>
-            <li><span class="dot" style="--c:#a16207"></span>Syrie</li>
+            <li><span class="dot dot-turquie"></span>Turquie</li>
+            <li><span class="dot dot-irak"></span>Irak</li>
+            <li><span class="dot dot-iran"></span>Iran</li>
+            <li><span class="dot dot-syrie"></span>Syrie</li>
           </ul>
         </div>
       </div>
@@ -161,27 +163,27 @@
     <section id="sources" class="section section-alt">
       <h2>Sources</h2>
       <ul class="sources">
-        <li><a href="https://en.wikipedia.org/wiki/Kurds" target="_blank" rel="noopener">Kurds (histoire, langue, culture)</a><span>Wikipedia</span></li>
-        <li><a href="https://www.institutkurde.org/en/info/the-kurdish-population-1232551004" target="_blank" rel="noopener">The Kurdish population (estimations)</a><span>Institut kurde de Paris</span></li>
-        <li><a href="https://en.wikipedia.org/wiki/Marwanid_dynasty_(Diyar_Bakr)" target="_blank" rel="noopener">Marwanid dynasty (dynasties kurdes médiévales)</a><span>Wikipedia</span></li>
-        <li><a href="https://en.wikipedia.org/wiki/Saladin" target="_blank" rel="noopener">Saladin et la dynastie ayyoubide</a><span>Wikipedia</span></li>
-        <li><a href="https://en.wikipedia.org/wiki/Treaty_of_Zuhab" target="_blank" rel="noopener">Treaty of Zuhab (Qasr-e Shirin, 1639)</a><span>Wikipedia</span></li>
-        <li><a href="https://en.wikipedia.org/wiki/Treaty_of_S%C3%A8vres" target="_blank" rel="noopener">Treaty of Sèvres (1920)</a><span>Wikipedia</span></li>
-        <li><a href="https://en.wikipedia.org/wiki/Sheikh_Said_rebellion" target="_blank" rel="noopener">Sheikh Said rebellion (1925)</a><span>Wikipedia</span></li>
-        <li><a href="https://en.wikipedia.org/wiki/Dersim_rebellion" target="_blank" rel="noopener">Dersim rebellion (1937–1938)</a><span>Wikipedia</span></li>
-        <li><a href="https://fr.wikipedia.org/wiki/R%C3%A9publique_de_Mahabad" target="_blank" rel="noopener">République de Mahabad</a><span>Wikipédia</span></li>
-        <li><a href="https://en.wikipedia.org/wiki/Kurdistan_Democratic_Party" target="_blank" rel="noopener">Kurdistan Democratic Party (fondé en 1946)</a><span>Wikipedia</span></li>
-        <li><a href="https://en.wikipedia.org/wiki/Kurdistan_Workers%27_Party" target="_blank" rel="noopener">Kurdistan Workers' Party (fondé en 1978)</a><span>Wikipedia</span></li>
-        <li><a href="https://en.wikipedia.org/wiki/Anfal_campaign" target="_blank" rel="noopener">Anfal campaign</a><span>Wikipedia</span></li>
-        <li><a href="https://en.wikipedia.org/wiki/Kurdistan_Region" target="_blank" rel="noopener">Kurdistan Region (histoire de l'autonomie irakienne, référendum de 2017)</a><span>Wikipedia</span></li>
-        <li><a href="https://en.wikipedia.org/wiki/Iraqi_Kurdish_Civil_War" target="_blank" rel="noopener">Iraqi Kurdish Civil War (1994–1997)</a><span>Wikipedia</span></li>
-        <li><a href="https://en.wikipedia.org/wiki/Newroz_as_celebrated_by_Kurds" target="_blank" rel="noopener">Newroz as celebrated by Kurds</a><span>Wikipedia</span></li>
-        <li><a href="https://en.wikipedia.org/wiki/Democratic_Autonomous_Administration_of_North_and_East_Syria" target="_blank" rel="noopener">Democratic Autonomous Administration of North and East Syria</a><span>Wikipedia</span></li>
-        <li><a href="https://en.wikipedia.org/wiki/Syrian_Democratic_Forces" target="_blank" rel="noopener">Syrian Democratic Forces</a><span>Wikipedia</span></li>
-        <li><a href="https://en.wikipedia.org/wiki/2025_PKK%E2%80%93Turkey_peace_process" target="_blank" rel="noopener">2025 PKK–Turkey peace process</a><span>Wikipedia</span></li>
-        <li><a href="https://www.france24.com/fr/moyen-orient/20260810-turquie-adopte-loi-historique-reint%C3%A9gration-combattants-pkk-abdullah-ocalan" target="_blank" rel="noopener">La Turquie adopte une loi historique visant à la réintégration des combattants du PKK (10 août 2026)</a><span>France 24</span></li>
-        <li><a href="https://www.rudaw.net/english/categories/iraq/1080643/baghdad-says-oil-customs-disputes-with-erbil-settled-border-deployment-unresolved" target="_blank" rel="noopener">Baghdad says oil, customs disputes with Erbil settled (17 décembre 2026)</a><span>Rudaw</span></li>
-        <li><a href="https://www.kurdistan24.net/en/story/958062/kdp-puk-politburos-to-meet-on-tenth-cabinet-this-week" target="_blank" rel="noopener">KDP, PUK Politburos To Meet On Tenth Cabinet This Week (6 décembre 2026)</a><span>Kurdistan24</span></li>
+        <li><a href="https://en.wikipedia.org/wiki/Kurds" target="_blank" rel="noopener noreferrer">Kurds (histoire, langue, culture)</a><span>Wikipedia</span></li>
+        <li><a href="https://www.institutkurde.org/en/info/the-kurdish-population-1232551004" target="_blank" rel="noopener noreferrer">The Kurdish population (estimations)</a><span>Institut kurde de Paris</span></li>
+        <li><a href="https://en.wikipedia.org/wiki/Marwanid_dynasty_(Diyar_Bakr)" target="_blank" rel="noopener noreferrer">Marwanid dynasty (dynasties kurdes médiévales)</a><span>Wikipedia</span></li>
+        <li><a href="https://en.wikipedia.org/wiki/Saladin" target="_blank" rel="noopener noreferrer">Saladin et la dynastie ayyoubide</a><span>Wikipedia</span></li>
+        <li><a href="https://en.wikipedia.org/wiki/Treaty_of_Zuhab" target="_blank" rel="noopener noreferrer">Treaty of Zuhab (Qasr-e Shirin, 1639)</a><span>Wikipedia</span></li>
+        <li><a href="https://en.wikipedia.org/wiki/Treaty_of_S%C3%A8vres" target="_blank" rel="noopener noreferrer">Treaty of Sèvres (1920)</a><span>Wikipedia</span></li>
+        <li><a href="https://en.wikipedia.org/wiki/Sheikh_Said_rebellion" target="_blank" rel="noopener noreferrer">Sheikh Said rebellion (1925)</a><span>Wikipedia</span></li>
+        <li><a href="https://en.wikipedia.org/wiki/Dersim_rebellion" target="_blank" rel="noopener noreferrer">Dersim rebellion (1937–1938)</a><span>Wikipedia</span></li>
+        <li><a href="https://fr.wikipedia.org/wiki/R%C3%A9publique_de_Mahabad" target="_blank" rel="noopener noreferrer">République de Mahabad</a><span>Wikipédia</span></li>
+        <li><a href="https://en.wikipedia.org/wiki/Kurdistan_Democratic_Party" target="_blank" rel="noopener noreferrer">Kurdistan Democratic Party (fondé en 1946)</a><span>Wikipedia</span></li>
+        <li><a href="https://en.wikipedia.org/wiki/Kurdistan_Workers%27_Party" target="_blank" rel="noopener noreferrer">Kurdistan Workers' Party (fondé en 1978)</a><span>Wikipedia</span></li>
+        <li><a href="https://en.wikipedia.org/wiki/Anfal_campaign" target="_blank" rel="noopener noreferrer">Anfal campaign</a><span>Wikipedia</span></li>
+        <li><a href="https://en.wikipedia.org/wiki/Kurdistan_Region" target="_blank" rel="noopener noreferrer">Kurdistan Region (histoire de l'autonomie irakienne, référendum de 2017)</a><span>Wikipedia</span></li>
+        <li><a href="https://en.wikipedia.org/wiki/Iraqi_Kurdish_Civil_War" target="_blank" rel="noopener noreferrer">Iraqi Kurdish Civil War (1994–1997)</a><span>Wikipedia</span></li>
+        <li><a href="https://en.wikipedia.org/wiki/Newroz_as_celebrated_by_Kurds" target="_blank" rel="noopener noreferrer">Newroz as celebrated by Kurds</a><span>Wikipedia</span></li>
+        <li><a href="https://en.wikipedia.org/wiki/Democratic_Autonomous_Administration_of_North_and_East_Syria" target="_blank" rel="noopener noreferrer">Democratic Autonomous Administration of North and East Syria</a><span>Wikipedia</span></li>
+        <li><a href="https://en.wikipedia.org/wiki/Syrian_Democratic_Forces" target="_blank" rel="noopener noreferrer">Syrian Democratic Forces</a><span>Wikipedia</span></li>
+        <li><a href="https://en.wikipedia.org/wiki/2025_PKK%E2%80%93Turkey_peace_process" target="_blank" rel="noopener noreferrer">2025 PKK–Turkey peace process</a><span>Wikipedia</span></li>
+        <li><a href="https://www.france24.com/fr/moyen-orient/20260810-turquie-adopte-loi-historique-reint%C3%A9gration-combattants-pkk-abdullah-ocalan" target="_blank" rel="noopener noreferrer">La Turquie adopte une loi historique visant à la réintégration des combattants du PKK (10 août 2026)</a><span>France 24</span></li>
+        <li><a href="https://www.rudaw.net/english/categories/iraq/1080643/baghdad-says-oil-customs-disputes-with-erbil-settled-border-deployment-unresolved" target="_blank" rel="noopener noreferrer">Baghdad says oil, customs disputes with Erbil settled (17 décembre 2026)</a><span>Rudaw</span></li>
+        <li><a href="https://www.kurdistan24.net/en/story/958062/kdp-puk-politburos-to-meet-on-tenth-cabinet-this-week" target="_blank" rel="noopener noreferrer">KDP, PUK Politburos To Meet On Tenth Cabinet This Week (6 décembre 2026)</a><span>Kurdistan24</span></li>
       </ul>
       <p class="caption note">Page rédigée le 17 décembre 2026 et enrichie le même jour. Les événements récents sont présentés tels que les sources citées les rapportent à cette date.</p>
     </section>
