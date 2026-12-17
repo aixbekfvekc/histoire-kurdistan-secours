@@ -319,6 +319,8 @@
     var fbEl = document.getElementById("quiz-feedback");
     var nextB = document.getElementById("quiz-next");
     var restartB = document.getElementById("quiz-restart");
+    var shareB = document.getElementById("quiz-share");
+    var shareStatus = document.getElementById("quiz-share-status");
     var backB = document.getElementById("quiz-back");
     var scoreEl = document.getElementById("quiz-score");
     var resultEl = document.getElementById("quiz-result");
@@ -415,6 +417,8 @@
       fbEl.className = "quiz-feedback";
       nextB.hidden = true;
       restartB.hidden = true;
+      if (shareB) shareB.hidden = true;
+      if (shareStatus) shareStatus.textContent = "";
       scoreEl.hidden = true;
       resultEl.hidden = true;
       optsEl.hidden = false;
@@ -466,6 +470,14 @@
       scoreEl.hidden = false;
       resultEl.hidden = false;
       restartB.hidden = false;
+      if (shareB) {
+        var canShareQ = typeof navigator.share === "function";
+        var canCopyQ = !!(navigator.clipboard && navigator.clipboard.writeText);
+        if (canShareQ || canCopyQ) {
+          shareB.hidden = false;
+          shareB.textContent = canShareQ ? "Partager mon score" : "Copier mon score";
+        }
+      }
       var confetti = document.getElementById("quiz-confetti");
       if (confetti) {
         confetti.hidden = true;
@@ -485,6 +497,25 @@
 
     nextB.addEventListener("click", function () { i++; render(false); });
     restartB.addEventListener("click", function () { start(current); });
+    if (shareB) {
+      shareB.addEventListener("click", function () {
+        if (!current) return;
+        var lv = level();
+        var lvlTxt = lv !== "0" && LEVELS[lv] ? " (niveau " + LEVELS[lv] + ")" : "";
+        var url = "https://histoirekurde.fr/quiz.html";
+        var text = "☀️ J'ai eu " + score + "/" + questions.length + " au quiz « " + current.title + " »" + lvlTxt + " sur histoirekurde.fr ! Et toi ?";
+        if (shareStatus) shareStatus.textContent = "";
+        if (typeof navigator.share === "function") {
+          navigator.share({ title: "Mon score sur Histoire du Kurdistan", text: text, url: url }).catch(function () {});
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text + " " + url).then(function () {
+            if (shareStatus) shareStatus.textContent = "Score copié dans le presse-papiers !";
+          }, function () {
+            if (shareStatus) shareStatus.textContent = text;
+          });
+        }
+      });
+    }
     backB.addEventListener("click", back);
     renderList();
   })();
@@ -837,7 +868,7 @@
 
   (function initReveal() {
     if (reduceMotion || !("IntersectionObserver" in window)) return;
-    var items = document.querySelectorAll(".section > h2, .section > .prose, .section > .sub, .page-card, .hero-stats li, .page-next a, .card, .figure, .region, .facts > div, .numbers > li, .quiz-card, .sources > li, .dyk, .recipe, .glossary > div");
+    var items = document.querySelectorAll(".section > h2, .section > .prose, .section > .sub, .page-card, .hero-stats li, .page-next a, .card, .figure, .region, .facts > div, .numbers > li, .quiz-card, .sources > li, .dyk, .du-jour-card, .recipe, .glossary > div");
     if (!items.length) return;
     root.classList.add("js-reveal");
     var io = new IntersectionObserver(function (entries) {
@@ -953,4 +984,118 @@
     if (document.readyState === "complete") handleDeepLink();
     else window.addEventListener("load", function () { setTimeout(handleDeepLink, 60); });
   }
+
+  // ---- Figure et fait du jour (accueil) ----
+  (function initDuJour() {
+    var sec = document.getElementById("du-jour");
+    if (!sec) return;
+    var figs = typeof FIGURES_JOUR !== "undefined" && Array.isArray(FIGURES_JOUR) ? FIGURES_JOUR : [];
+    var facts = typeof FACTS !== "undefined" && Array.isArray(FACTS) ? FACTS : [];
+    var now = new Date();
+    var dayNum = Math.floor(new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime() / 86400000);
+
+    var dateEl = document.getElementById("jour-date-label");
+    if (dateEl) {
+      try {
+        dateEl.textContent = now.toLocaleDateString("fr-FR", { day: "numeric", month: "short", year: "numeric" });
+      } catch (e) { dateEl.textContent = ""; }
+    }
+
+    var figIdx = figs.length ? ((dayNum % figs.length) + figs.length) % figs.length : 0;
+    var factIdx = facts.length ? (((dayNum * 7 + 3) % facts.length) + facts.length) % facts.length : 0;
+
+    var figDateEl = document.getElementById("jour-fig-date");
+    var figNameEl = document.getElementById("jour-fig-name");
+    var figDescEl = document.getElementById("jour-fig-desc");
+    var factTextEl = document.getElementById("jour-fact-text");
+
+    function renderFig() {
+      if (!figs.length) return;
+      var f = figs[figIdx];
+      if (figDateEl) figDateEl.textContent = f.d;
+      if (figNameEl) figNameEl.textContent = f.n;
+      if (figDescEl) figDescEl.textContent = f.p;
+    }
+    function renderFact() {
+      if (!facts.length) return;
+      if (factTextEl) factTextEl.textContent = facts[factIdx];
+    }
+    renderFig();
+    renderFact();
+
+    var figNext = document.getElementById("jour-fig-next");
+    if (figNext && figs.length > 1) {
+      figNext.addEventListener("click", function () {
+        figIdx = (figIdx + 1) % figs.length;
+        renderFig();
+      });
+    }
+    var factNext = document.getElementById("jour-fact-next");
+    if (factNext && facts.length > 1) {
+      factNext.addEventListener("click", function () {
+        factIdx = (factIdx + 1) % facts.length;
+        renderFact();
+      });
+    }
+  })();
+
+  // ---- Suivi de lecture : « Continuer où tu t'es arrêté » + pages explorées ----
+  (function initReadingProgress() {
+    var page = (document.body && document.body.getAttribute("data-page")) || "index.html";
+    var pageName = (document.body && document.body.getAttribute("data-page-name")) || "";
+    var visited = [];
+    try {
+      var raw = localStorage.getItem("hk-visited-pages");
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) visited = parsed;
+      }
+      if (visited.indexOf(page) === -1) {
+        visited.push(page);
+        localStorage.setItem("hk-visited-pages", JSON.stringify(visited));
+      }
+      if (page !== "index.html") {
+        localStorage.setItem("hk-last-page", JSON.stringify({ file: page, name: pageName }));
+      }
+    } catch (e) {}
+
+    if (page !== "index.html") return;
+
+    try {
+      var lastRaw = localStorage.getItem("hk-last-page");
+      var banner = document.getElementById("resume-banner");
+      var rText = document.getElementById("resume-text");
+      var rLink = document.getElementById("resume-link");
+      if (lastRaw && banner && rText && rLink) {
+        var last = JSON.parse(lastRaw);
+        if (last && last.file && last.file !== "index.html" && document.querySelector('[data-page-card="' + last.file + '"]')) {
+          rText.textContent = "Tu t'es arrêté sur « " + (last.name || last.file) + " ».";
+          rLink.setAttribute("href", last.file);
+          banner.hidden = false;
+        }
+      }
+    } catch (e) {}
+
+    var cards = document.querySelectorAll("[data-page-card]");
+    Array.prototype.forEach.call(cards, function (c) {
+      var f = c.getAttribute("data-page-card");
+      if (visited.indexOf(f) !== -1) c.classList.add("is-visited");
+    });
+
+    var prog = document.getElementById("explore-progress");
+    if (prog && visited.length > 0) {
+      var total = 9;
+      var count = Math.min(total, visited.length);
+      prog.textContent = count + " / " + total + (count > 1 ? " pages explorées" : " page explorée");
+      prog.hidden = false;
+    }
+  })();
+
+  // ---- PWA : enregistrement du Service Worker pour le mode hors ligne ----
+  if ("serviceWorker" in navigator && (window.location.protocol === "https:" || window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost")) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("./sw.js").catch(function () {});
+    });
+  }
 })();
+

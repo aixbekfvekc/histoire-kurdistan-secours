@@ -10,6 +10,11 @@
   <title>Histoire du Kurdistan : des origines à 2026, régions, langue et culture</title>
   <meta name="description" content="Une histoire illustrée du Kurdistan et des Kurdes : frise de 60 étapes, carte de 30 villes, régions, langues, religions, cuisine, musique, patrimoine, diaspora, glossaire et 90 questions de quiz.">
   <meta name="theme-color" content="#173b2a">
+  <meta name="theme-color" content="#0f1b15" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Histoire Kurde">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="canonical" href="https://histoirekurde.fr/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
@@ -20,7 +25,7 @@
   <meta property="og:image" content="https://histoirekurde.fr/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Histoire du Kurdistan, avec le soleil kurde sur fond vert">
+  <meta property="og:image:alt" content="Histoire du Kurdistan (histoirekurde.fr) : soleil kurde à 21 rayons sur les montagnes du Kurdistan">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Histoire du Kurdistan : des origines à 2026, régions, langue et culture">
   <meta name="twitter:description" content="Une histoire illustrée du Kurdistan et des Kurdes : frise de 60 étapes, carte de 30 villes, régions, langues, religions, cuisine, musique, patrimoine, diaspora, glossaire et 90 questions de quiz.">
@@ -110,18 +115,60 @@
   <main id="contenu">
     <section id="sommaire" class="section explore" aria-labelledby="explorer-titre">
       <span class="sticker st-margin m-spin-slow" aria-hidden="true"><img src="stickers/soleil.svg" alt="" width="100" height="100" decoding="async"></span>
-      <h2 id="explorer-titre">Explorer le site</h2>
+      <div class="resume-banner" id="resume-banner" hidden>
+        <div class="resume-copy">
+          <span class="resume-eyebrow">Reprendre ta lecture</span>
+          <p class="resume-text" id="resume-text"></p>
+        </div>
+        <a class="btn btn-small btn-solid resume-link" id="resume-link" href="histoire.html">Continuer →</a>
+      </div>
+      <div class="explore-head">
+        <h2 id="explorer-titre">Explorer le site</h2>
+        <p class="explore-progress" id="explore-progress" hidden></p>
+      </div>
       <p class="prose">Huit pages pour découvrir le Kurdistan, à lire dans l'ordre ou au gré de vos envies.</p>
       <ul class="page-cards">
-        <li><a class="page-card" href="histoire.html"><span class="pc-emoji" aria-hidden="true">📜</span><span class="pc-title">Histoire</span><span class="pc-desc">Frise de 60 étapes, quatre régions, 24 personnages</span><span class="pc-go" aria-hidden="true">→</span></a></li>
-        <li><a class="page-card" href="carte.html"><span class="pc-emoji" aria-hidden="true">🗺️</span><span class="pc-title">Carte</span><span class="pc-desc">Carte interactive de 30 villes</span><span class="pc-go" aria-hidden="true">→</span></a></li>
-        <li><a class="page-card" href="langues-religions.html"><span class="pc-emoji" aria-hidden="true">🗣️</span><span class="pc-title">Langues et religions</span><span class="pc-desc">Kurmandji, sorani, alphabets, lexique et religions</span><span class="pc-go" aria-hidden="true">→</span></a></li>
-        <li><a class="page-card" href="culture.html"><span class="pc-emoji" aria-hidden="true">🎶</span><span class="pc-title">Culture</span><span class="pc-desc">Newroz, cuisine, musique, artisanat et proverbes</span><span class="pc-go" aria-hidden="true">→</span></a></li>
-        <li><a class="page-card" href="diaspora.html"><span class="pc-emoji" aria-hidden="true">🌍</span><span class="pc-title">Diaspora</span><span class="pc-desc">Europe, France, Caucase et Asie centrale</span><span class="pc-go" aria-hidden="true">→</span></a></li>
-        <li><a class="page-card" href="quiz.html"><span class="pc-emoji" aria-hidden="true">🎯</span><span class="pc-title">Quiz</span><span class="pc-desc">9 quiz, 90 questions, trois niveaux</span><span class="pc-go" aria-hidden="true">→</span></a></li>
-        <li><a class="page-card" href="jeux.html"><span class="pc-emoji" aria-hidden="true">🎮</span><span class="pc-title">Jeux</span><span class="pc-desc">Memory, défi géo, frise à ordonner et mot mystère</span><span class="pc-go" aria-hidden="true">→</span></a></li>
-        <li><a class="page-card" href="glossaire-sources.html"><span class="pc-emoji" aria-hidden="true">📚</span><span class="pc-title">Glossaire et sources</span><span class="pc-desc">Mots clés expliqués et 64 sources</span><span class="pc-go" aria-hidden="true">→</span></a></li>
+        <li><a class="page-card" href="histoire.html" data-page-card="histoire.html"><span class="pc-emoji" aria-hidden="true">📜</span><span class="pc-title">Histoire</span><span class="pc-desc">Frise de 60 étapes, quatre régions, 24 personnages</span><span class="pc-go" aria-hidden="true">→</span></a></li>
+        <li><a class="page-card" href="carte.html" data-page-card="carte.html"><span class="pc-emoji" aria-hidden="true">🗺️</span><span class="pc-title">Carte</span><span class="pc-desc">Carte interactive de 30 villes</span><span class="pc-go" aria-hidden="true">→</span></a></li>
+        <li><a class="page-card" href="langues-religions.html" data-page-card="langues-religions.html"><span class="pc-emoji" aria-hidden="true">🗣️</span><span class="pc-title">Langues et religions</span><span class="pc-desc">Kurmandji, sorani, alphabets, lexique et religions</span><span class="pc-go" aria-hidden="true">→</span></a></li>
+        <li><a class="page-card" href="culture.html" data-page-card="culture.html"><span class="pc-emoji" aria-hidden="true">🎶</span><span class="pc-title">Culture</span><span class="pc-desc">Newroz, cuisine, musique, artisanat et proverbes</span><span class="pc-go" aria-hidden="true">→</span></a></li>
+        <li><a class="page-card" href="diaspora.html" data-page-card="diaspora.html"><span class="pc-emoji" aria-hidden="true">🌍</span><span class="pc-title">Diaspora</span><span class="pc-desc">Europe, France, Caucase et Asie centrale</span><span class="pc-go" aria-hidden="true">→</span></a></li>
+        <li><a class="page-card" href="quiz.html" data-page-card="quiz.html"><span class="pc-emoji" aria-hidden="true">🎯</span><span class="pc-title">Quiz</span><span class="pc-desc">9 quiz, 90 questions, trois niveaux</span><span class="pc-go" aria-hidden="true">→</span></a></li>
+        <li><a class="page-card" href="jeux.html" data-page-card="jeux.html"><span class="pc-emoji" aria-hidden="true">🎮</span><span class="pc-title">Jeux</span><span class="pc-desc">Memory, défi géo, frise à ordonner et mot mystère</span><span class="pc-go" aria-hidden="true">→</span></a></li>
+        <li><a class="page-card" href="glossaire-sources.html" data-page-card="glossaire-sources.html"><span class="pc-emoji" aria-hidden="true">📚</span><span class="pc-title">Glossaire et sources</span><span class="pc-desc">Mots clés expliqués et 64 sources</span><span class="pc-go" aria-hidden="true">→</span></a></li>
       </ul>
+    </section>
+
+    <section id="du-jour" class="section section-alt du-jour-section" aria-labelledby="du-jour-titre">
+      <div class="du-jour-head">
+        <p class="du-jour-eyebrow">☀️ Sélection du jour</p>
+        <h2 id="du-jour-titre">Figure et fait du jour</h2>
+      </div>
+      <div class="du-jour-grid">
+        <article class="du-jour-card" aria-labelledby="jour-fig-label">
+          <div class="du-jour-card-top">
+            <span class="du-jour-tag" id="jour-fig-label">Personnage</span>
+            <span class="figure-date" id="jour-fig-date">v. 1137–1193</span>
+          </div>
+          <h3 id="jour-fig-name">Saladin (Salah ad-Din)</h3>
+          <p id="jour-fig-desc">Sultan d'origine kurde, fondateur de la dynastie ayyoubide, vainqueur des croisés à Hattin en 1187. Il reprend Jérusalem la même année.</p>
+          <div class="du-jour-actions">
+            <a class="btn btn-small btn-solid" href="histoire.html#figures">Voir les 24 figures →</a>
+            <button type="button" class="btn btn-small" id="jour-fig-next">Autre figure</button>
+          </div>
+        </article>
+        <article class="du-jour-card" aria-labelledby="jour-fact-label">
+          <div class="du-jour-card-top">
+            <span class="du-jour-tag" id="jour-fact-label">Le saviez-vous ?</span>
+            <span class="du-jour-date" id="jour-date-label"></span>
+          </div>
+          <p class="du-jour-fact" id="jour-fact-text">Le drapeau kurde porte en son centre un soleil doré à 21 rayons.</p>
+          <div class="du-jour-actions">
+            <a class="btn btn-small" href="#saviez-vous">Tous les faits →</a>
+            <button type="button" class="btn btn-small" id="jour-fact-next">Autre fait</button>
+          </div>
+        </article>
+      </div>
     </section>
 
     <section id="qui" class="section">
@@ -223,6 +270,7 @@
   </div>
 
   <script defer src="facts.js"></script>
+  <script defer src="jour-data.js"></script>
   <script defer src="app.js"></script>
   <script defer src="lang.js"></script>
   <script data-goatcounter="https://histoirekurde.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

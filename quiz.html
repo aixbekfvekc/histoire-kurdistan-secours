@@ -9,6 +9,11 @@
   <title>Quiz sur le Kurdistan : 9 quiz, 90 questions | Histoire du Kurdistan</title>
   <meta name="description" content="Testez vos connaissances sur l&#x27;histoire, la géographie, les langues, les religions et la culture kurdes : 9 quiz thématiques, 90 questions et un quiz mélangé.">
   <meta name="theme-color" content="#173b2a">
+  <meta name="theme-color" content="#0f1b15" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Histoire Kurde">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="canonical" href="https://histoirekurde.fr/quiz.html">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
@@ -19,7 +24,7 @@
   <meta property="og:image" content="https://histoirekurde.fr/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Histoire du Kurdistan, avec le soleil kurde sur fond vert">
+  <meta property="og:image:alt" content="Histoire du Kurdistan (histoirekurde.fr) : soleil kurde à 21 rayons sur les montagnes du Kurdistan">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Quiz sur le Kurdistan : 9 quiz, 90 questions | Histoire du Kurdistan">
   <meta name="twitter:description" content="Testez vos connaissances sur l&#x27;histoire, la géographie, les langues, les religions et la culture kurdes : 9 quiz thématiques, 90 questions et un quiz mélangé.">
@@ -133,7 +138,9 @@
             <div class="confetti" id="quiz-confetti" aria-hidden="true" hidden><i class="cf cf-1"></i><i class="cf cf-2"></i><i class="cf cf-3"></i><i class="cf cf-4"></i><i class="cf cf-5"></i><i class="cf cf-6"></i><i class="cf cf-7"></i><i class="cf cf-8"></i><i class="cf cf-9"></i><i class="cf cf-10"></i><i class="cf cf-11"></i><i class="cf cf-12"></i><i class="cf cf-13"></i><i class="cf cf-14"></i><i class="cf cf-15"></i><i class="cf cf-16"></i><i class="cf cf-17"></i><i class="cf cf-18"></i><i class="cf cf-19"></i><i class="cf cf-20"></i><i class="cf cf-21"></i><i class="cf cf-22"></i><i class="cf cf-23"></i><i class="cf cf-24"></i><i class="cf cf-25"></i><i class="cf cf-26"></i><i class="cf cf-27"></i><i class="cf cf-28"></i><i class="cf cf-29"></i><i class="cf cf-30"></i><i class="cf cf-31"></i><i class="cf cf-32"></i><i class="cf cf-33"></i><i class="cf cf-34"></i><i class="cf cf-35"></i><i class="cf cf-36"></i></div>
             <div class="quiz-actions">
               <button type="button" class="btn btn-small btn-solid" id="quiz-restart" hidden>Rejouer ce quiz</button>
+              <button type="button" class="btn btn-small" id="quiz-share" hidden>Partager mon score</button>
             </div>
+            <p class="share-status quiz-share-status" id="quiz-share-status" role="status" aria-live="polite"></p>
           </div>
         </div>
       </div>
