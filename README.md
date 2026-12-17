@@ -1,6 +1,6 @@
 # Histoire du Kurdistan
 
-Site statique en français consacré à l'histoire du Kurdistan : qui sont les Kurdes, où se trouve le Kurdistan (carte interactive), une frise chronologique en cinq périodes, la culture, quelques figures marquantes et les sources.
+Site statique en français consacré à l'histoire du Kurdistan : un sommaire, des chiffres clés, une carte interactive de 30 villes, les quatre parties du Kurdistan (Bakur, Başûr, Rojhilat, Rojava), une frise chronologique de 60 étapes en cinq périodes (avec vue « Toutes » et recherche), les langues et écritures, les religions, la culture, la diaspora, 24 figures marquantes, un glossaire, un quiz de 10 questions et 45 sources.
 
 🌐 **En ligne :** https://histoirekurde.fr (adresse GitHub : https://aixbekfvekc.github.io/histoire-kurdistan/)
 
@@ -9,7 +9,8 @@ Site statique en français consacré à l'histoire du Kurdistan : qui sont les K
 - `index.html` : la page (métadonnées, Open Graph, sections)
 - `styles.css` : la mise en forme (pensée d'abord pour le mobile)
 - `data.js` : le contenu de la frise et des villes
-- `app.js` : la frise interactive, la carte ([Leaflet](https://leafletjs.com/), fond de carte © OpenStreetMap), le menu actif et le bouton « retour en haut »
+- `sitemap.xml`, `robots.txt` : référencement
+- `app.js` : le mode sombre, la recherche sur la page, la barre de progression, le quiz, la frise interactive, la carte ([Leaflet](https://leafletjs.com/), fond de carte © OpenStreetMap), le menu actif et le bouton « retour en haut »
 - `favicon.svg`, `apple-touch-icon.png`, `og-image.png` : icônes et image de partage
 - `CNAME` : le domaine personnalisé `histoirekurde.fr` (ne pas supprimer)
 

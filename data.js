@@ -79,3 +79,82 @@ const PLACES = [
   { id: "kobani", lat: 36.8909, lng: 38.3535, label: "Kobané (Kobanî)", detail: "Syrie · assiégée par l'État islamique en 2014–2015", category: "Syrie" },
   { id: "afrin", lat: 36.5114, lng: 36.8695, label: "Afrin (Efrîn)", detail: "Syrie · principale ville de la région kurde du nord-ouest de la Syrie", category: "Syrie" },
 ];
+
+// ---- Ajouts MA-8 : étapes supplémentaires de la frise (insérées dans l'ordre chronologique) ----
+const ADDITIONS = {
+  antiquite: [
+    { before: "VIIe–VIe", title: "IXe–VIe siècles av. J.-C. : l'Urartu autour du lac de Van", detail: "Le royaume d'Urartu, rival de l'Assyrie, domine les hauts plateaux autour du lac de Van depuis sa capitale Tushpa. Ce royaume n'était pas kurde, mais il appartient à l'histoire ancienne des terres où vivent aujourd'hui les Kurdes." },
+    { before: "Vers 401", title: "550 av. J.-C. : Cyrus le Grand et l'Empire perse", detail: "Cyrus II, roi des Perses, renverse le roi mède Astyage et fonde l'Empire achéménide. Les hauts plateaux où vivent plus tard les Kurdes passent sous domination perse, puis, après la conquête d'Alexandre, sous celle des Séleucides, des Parthes et enfin des Sassanides." },
+  ],
+  medieval: [
+    { before: "Xe–XIe", title: "VIIIe–Xe siècles : révoltes et participation à la vie des califats", detail: "Les chroniques arabes rapportent plusieurs révoltes de tribus kurdes contre les califats omeyyade puis abbasside, mais aussi la participation de Kurdes aux armées et à la vie politique de l'époque. Le mot « kurde » reste alors souvent employé pour désigner des populations montagnardes de langue iranienne." },
+    { before: "XIIe siècle", title: "1071 : Manzikert et l'arrivée des Turcs seldjoukides", detail: "La victoire des Seldjoukides sur l'Empire byzantin à Manzikert (Malazgirt), au nord du lac de Van, ouvre l'Anatolie aux Turcs. Au cours des décennies suivantes, les dynasties kurdes perdent peu à peu leur pouvoir face aux Seldjoukides." },
+    { before: null, title: "XIIIe siècle : les invasions mongoles", detail: "Les Mongols ravagent une grande partie du Proche-Orient, prennent Bagdad en 1258 et chassent les Ayyoubides de Syrie en 1260. Les régions kurdes subissent destructions et déplacements de population, puis passent sous l'influence des Ilkhanides, les souverains mongols de l'Iran." },
+  ],
+  empires: [
+    { before: "1597", title: "XVIe siècle : les principautés kurdes d'Iran", detail: "Du côté safavide, plusieurs principautés kurdes, comme celles d'Ardalan (autour de Sanandaj) ou de Mukriyan (autour de Mahabad), conservent une autonomie variable. Les souverains safavides déplacent aussi des tribus kurdes vers d'autres régions de l'Iran." },
+    { before: "1692", title: "XVIIe siècle : des Kurdes déportés au Khorassan", detail: "Le chah safavide Abbas Ier déporte des tribus kurdes vers le Khorassan, dans le nord-est de l'Iran, notamment pour défendre la frontière. Leurs descendants y parlent toujours le kurmandji ; l'Institut kurde de Paris estime leur nombre actuel à plus d'un million et demi." },
+    { after: "1880", title: "1891 : les régiments hamidiye", detail: "Le sultan Abdülhamid II crée des régiments de cavalerie tribale kurde, les hamidiye, chargés notamment de surveiller l'est de l'Anatolie. Ces régiments sont aussi impliqués dans les violences contre les Arméniens de la fin du XIXe siècle." },
+    { after: "1891", title: "22 avril 1898 : le journal Kurdistan", detail: "Miqdad Midhat Bedir Khan publie au Caire le premier numéro de Kurdistan, considéré comme le premier journal en langue kurde. Le journal paraît ensuite dans plusieurs villes, dont Genève et Londres. Cette presse naissante accompagne l'émergence d'un mouvement intellectuel et national kurde." },
+  ],
+  vingtieme: [
+    { after: "24 juillet 1923", title: "1923–1930 : le « Kurdistan rouge » soviétique", detail: "En Azerbaïdjan soviétique, un district autonome kurde, surnommé « Kurdistan rouge », existe de 1923 à 1929 autour de Latchin, puis est remplacé en 1930 par une région kurde, supprimée la même année. À la fin des années 1930, une partie des Kurdes d'Azerbaïdjan et d'Arménie est déportée vers l'Asie centrale." },
+    { before: "1937–1938", title: "1930 : la répression de la vallée de Zilan", detail: "Pendant la révolte de l'Ararat, l'armée turque mène une opération dans la vallée de Zilan, dans la province de Van, où de nombreux villageois sont tués. Le nombre de victimes fait l'objet d'estimations divergentes." },
+    { before: "1961–1975", title: "1946–1962 : les Kurdes de Syrie et le recensement de 1962", detail: "Après l'indépendance de la Syrie en 1946, les Kurdes syriens participent à la vie politique du pays ; le Parti démocratique du Kurdistan de Syrie est fondé en 1957. En 1962, un recensement exceptionnel dans la province de Hassaké prive environ 120 000 Kurdes, selon les estimations, de la citoyenneté syrienne, les laissant apatrides, ainsi que leurs descendants." },
+    { after: "1978", title: "1979 : la révolution iranienne et la question kurde", detail: "Après la révolution islamique, les partis kurdes d'Iran, notamment le Parti démocratique du Kurdistan d'Iran (PDKI), réclament l'autonomie. Des combats opposent les forces kurdes à la République islamique à la fin des années 1970 et au début des années 1980. Le secrétaire général du PDKI, Abdul Rahman Ghassemlou, est assassiné à Vienne en 1989." },
+    { before: null, title: "Années 1990 : l'évacuation des villages en Turquie", detail: "Dans le cadre du conflit armé avec le PKK, les forces de sécurité turques évacuent et détruisent de nombreux villages du sud-est du pays. Des centaines de milliers de personnes, voire plusieurs millions selon certaines estimations, sont déplacées, souvent vers les grandes villes de l'ouest de la Turquie." },
+    { before: null, title: "15 février 1999 : l'arrestation d'Abdullah Öcalan", detail: "Le fondateur du PKK est arrêté au Kenya, à Nairobi, et transféré en Turquie. Condamné à mort, il voit sa peine commuée en réclusion à perpétuité après l'abolition de la peine de mort, et il est détenu depuis lors sur l'île-prison d'İmralı." },
+  ],
+  recent: [
+    { before: null, title: "2018 : l'opération turque à Afrin", detail: "En janvier 2018, la Turquie et des groupes syriens alliés lancent l'opération « Rameau d'olivier » contre les YPG à Afrin, dans le nord-ouest de la Syrie. La ville est prise en mars 2018, et une grande partie de sa population kurde est déplacée." },
+    { before: null, title: "Octobre 2019 : l'opération « Source de paix »", detail: "Après un retrait partiel des forces américaines du nord de la Syrie, la Turquie lance une offensive et prend le contrôle d'une bande frontalière, notamment autour de Tall Abyad (Girê Spî) et de Ras al-Aïn (Serê Kaniyê), ce qui provoque de nouveaux déplacements de population." },
+    { before: null, title: "Septembre 2022 : « Jin, jiyan, azadî »", detail: "La mort de Jina Mahsa Amini, une jeune femme kurde iranienne, le 16 septembre 2022, après son arrestation par la police des mœurs à Téhéran, déclenche un vaste mouvement de protestation en Iran. Le slogan kurde « Jin, jiyan, azadî » (« Femme, vie, liberté ») devient l'un des mots d'ordre du mouvement." },
+  ],
+};
+// recent : placements chronologiques (2018 et 2019 après « 2012–2019 », 2022 après 2017)
+ADDITIONS.recent[0].after = "25 septembre 2017";
+ADDITIONS.recent[1].after = "2018 :";
+ADDITIONS.recent[2].after = "Octobre 2019";
+
+Object.keys(ADDITIONS).forEach(function (k) {
+  ADDITIONS[k].forEach(function (a) {
+    var arr = EVENTS[k];
+    var idx = arr.length;
+    if (a.before) { var b = arr.findIndex(function (e) { return e.title.indexOf(a.before) === 0; }); if (b > -1) idx = b; }
+    else if (a.after) { var c = -1; arr.forEach(function (e, i) { if (e.title.indexOf(a.after) === 0) c = i; }); if (c > -1) idx = c + 1; }
+    arr.splice(idx, 0, { title: a.title, detail: a.detail });
+  });
+});
+
+// ---- Ajouts MA-8 : villes supplémentaires sur la carte ----
+PLACES.push(
+  { id: "mardin", lat: 37.3129, lng: 40.7340, label: "Mardin (Mêrdîn)", detail: "Turquie · vieille ville perchée sur un éperon rocheux dominant la plaine de Mésopotamie ; région historiquement multiconfessionnelle", category: "Turquie" },
+  { id: "batman", lat: 37.8812, lng: 41.1351, label: "Batman (Êlih)", detail: "Turquie · ville pétrolière du sud-est anatolien, sur la rivière Batman", category: "Turquie" },
+  { id: "sirnak", lat: 37.5228, lng: 42.4594, label: "Şırnak (Şirnex)", detail: "Turquie · chef-lieu de province proche de Cizre, dans les montagnes du sud-est", category: "Turquie" },
+  { id: "hakkari", lat: 37.5744, lng: 43.7408, label: "Hakkari (Colemêrg)", detail: "Turquie · ville de haute montagne, siège de l'émirat kurde de Hakkari à l'époque ottomane", category: "Turquie" },
+  { id: "tunceli", lat: 39.1079, lng: 39.5401, label: "Tunceli (Dêrsim)", detail: "Turquie · au cœur de l'ancienne région de Dersim, théâtre de la campagne militaire de 1937–1938 ; région majoritairement alévie", category: "Turquie" },
+  { id: "agri", lat: 39.7191, lng: 43.0503, label: "Ağrı", detail: "Turquie · chef-lieu de la province où se dresse le mont Ararat, théâtre de la révolte de 1927–1930", category: "Turquie" },
+  { id: "zakho", lat: 37.1487, lng: 42.6858, label: "Zakho (Zaxo)", detail: "Irak · ville frontalière avec la Turquie, sur la rivière Khabour, connue pour son vieux pont de pierre", category: "Irak" },
+  { id: "akre", lat: 36.7411, lng: 43.8933, label: "Akre (Akrê)", detail: "Irak · ville bâtie à flanc de montagne, célèbre pour ses célébrations de Newroz", category: "Irak" },
+  { id: "rawanduz", lat: 36.6119, lng: 44.5247, label: "Rawanduz (Rewandiz)", detail: "Irak · ancienne capitale de l'émirat de Soran, près du canyon de Rawanduz", category: "Irak" },
+  { id: "sinjar", lat: 36.3209, lng: 41.8766, label: "Sindjar (Şingal)", detail: "Irak · au pied du mont Sindjar, foyer historique des Yézidis, attaqué par l'État islamique en août 2014", category: "Irak" },
+  { id: "ilam", lat: 33.6374, lng: 46.4227, label: "Ilam (Îlam)", detail: "Iran · chef-lieu de la province d'Ilam, dans le sud du Kurdistan iranien", category: "Iran" },
+  { id: "bukan", lat: 36.5210, lng: 46.2089, label: "Boukan (Bokan)", detail: "Iran · ville du sud de l'Azerbaïdjan occidental iranien, dans la région historique de Mukriyan", category: "Iran" },
+  { id: "piranshahr", lat: 36.6944, lng: 45.1417, label: "Piranshahr (Pîranşar)", detail: "Iran · ville proche de la frontière irakienne, au sud de Mahabad", category: "Iran" },
+  { id: "hasakah", lat: 36.5024, lng: 40.7477, label: "Hassaké (Hesekê)", detail: "Syrie · chef-lieu du gouvernorat de Hassaké, dans le nord-est de la Syrie (Djézireh)", category: "Syrie" },
+  { id: "amuda", lat: 37.1042, lng: 40.9300, label: "Amouda (Amûdê)", detail: "Syrie · ville kurde proche de la frontière turque, à l'ouest de Qamichli", category: "Syrie" }
+);
+
+// ---- Ajouts MA-8 : quiz ----
+const QUIZ = [
+  { q: "Quel empire prend fin vers 550 av. J.-C., lorsque Cyrus le Grand fonde l'Empire perse achéménide ?", options: ["L'empire des Mèdes", "L'Empire byzantin", "L'Empire ottoman"], answer: 0, explain: "Les Mèdes, installés autour d'Ecbatane, perdent leur puissance vers 550 av. J.-C. face à Cyrus le Grand." },
+  { q: "Quel souverain d'origine kurde fonde la dynastie ayyoubide et reprend Jérusalem en 1187 ?", options: ["Cheref Khan de Bitlis", "Saladin (Salah ad-Din)", "Bedirhan Bey"], answer: 1, explain: "Saladin, né vers 1137 à Tikrit, bat les croisés à Hattin puis reprend Jérusalem en octobre 1187." },
+  { q: "Quel traité de 1639 précise la frontière entre l'Empire ottoman et l'Empire safavide ?", options: ["Le traité de Sèvres", "Le traité de Lausanne", "Le traité de Qasr-e Chirin (Zuhab)"], answer: 2, explain: "Signé le 17 mai 1639, il annonce en grande partie la frontière actuelle entre la Turquie et l'Irak d'un côté, l'Iran de l'autre." },
+  { q: "En quelle année le traité de Sèvres, qui envisageait la possibilité d'un État kurde, est-il signé ?", options: ["1920", "1923", "1946"], answer: 0, explain: "Signé le 10 août 1920, il n'est jamais ratifié ; le traité de Lausanne de 1923 ne mentionne plus d'État kurde." },
+  { q: "Qui préside la république de Mahabad, proclamée en janvier 1946 ?", options: ["Mustafa Barzani", "Qazi Muhammad", "Jalal Talabani"], answer: 1, explain: "Qazi Muhammad est président de la république de Mahabad ; il est pendu le 31 mars 1947." },
+  { q: "Quelle ville irakienne est bombardée aux armes chimiques le 16 mars 1988 ?", options: ["Erbil", "Dohouk", "Halabja"], answer: 2, explain: "Le bombardement de Halabja tue environ 5 000 civils, pendant la campagne Anfal." },
+  { q: "Comment s'appelle la fête du nouvel an et du printemps, célébrée autour du 21 mars ?", options: ["Newroz", "Govend", "Dengbêj"], answer: 0, explain: "Newroz figure depuis 2009 sur la liste du patrimoine culturel immatériel de l'UNESCO." },
+  { q: "Quelle est la capitale de la Région du Kurdistan d'Irak ?", options: ["Souleimaniye", "Erbil (Hewlêr)", "Kirkouk"], answer: 1, explain: "Erbil est la capitale de la Région du Kurdistan ; sa citadelle est inscrite au patrimoine mondial de l'UNESCO." },
+  { q: "Qui est l'auteur de Mem û Zîn, achevé en 1692 ?", options: ["Ehmedê Xanî", "Idris de Bitlis", "Cegerxwîn"], answer: 0, explain: "Ehmedê Xanî (1651–1707) est l'auteur de ce grand classique de la poésie kurde." },
+  { q: "Quelles sont les trois couleurs du drapeau kurde, de haut en bas ?", options: ["Vert, blanc, rouge", "Rouge, blanc, vert", "Jaune, rouge, vert"], answer: 1, explain: "Le drapeau est formé de trois bandes rouge, blanche et verte, avec au centre un soleil doré à 21 rayons." },
+];
