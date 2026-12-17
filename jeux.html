@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://histoirekurde.goatcounter.com; connect-src 'self' https://histoirekurde.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <script src="theme.js"></script>
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mini-jeux du Kurdistan : Memory, défi géo, frise et mot mystère | Histoire du Kurdistan</title>
+  <meta name="description" content="Quatre mini-jeux sur le Kurdistan : Memory en stickers, Quelle région ? (Bakur, Başûr, Rojhilat, Rojava), Remets l&#x27;Histoire dans l&#x27;ordre et Mot mystère kurde.">
+  <meta name="theme-color" content="#173b2a">
+  <link rel="canonical" href="https://histoirekurde.fr/jeux.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Histoire du Kurdistan">
+  <meta property="og:title" content="Mini-jeux du Kurdistan : Memory, défi géo, frise et mot mystère | Histoire du Kurdistan">
+  <meta property="og:description" content="Quatre mini-jeux sur le Kurdistan : Memory en stickers, Quelle région ? (Bakur, Başûr, Rojhilat, Rojava), Remets l&#x27;Histoire dans l&#x27;ordre et Mot mystère kurde.">
+  <meta property="og:url" content="https://histoirekurde.fr/jeux.html">
+  <meta property="og:image" content="https://histoirekurde.fr/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Histoire du Kurdistan, avec le soleil kurde sur fond vert">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mini-jeux du Kurdistan : Memory, défi géo, frise et mot mystère | Histoire du Kurdistan">
+  <meta name="twitter:description" content="Quatre mini-jeux sur le Kurdistan : Memory en stickers, Quelle région ? (Bakur, Başûr, Rojhilat, Rojava), Remets l&#x27;Histoire dans l&#x27;ordre et Mot mystère kurde.">
+  <meta name="twitter:image" content="https://histoirekurde.fr/og-image.png">
+  <link rel="sitemap" type="application/xml" href="sitemap.xml">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="jeux.html" data-page-name="Jeux" class="page-jeux">
+  <div class="ambient" aria-hidden="true">
+    <span class="blob blob-a"></span>
+    <span class="blob blob-b"></span>
+    <span class="blob blob-c"></span>
+    <span class="blob blob-d"></span>
+  </div>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <div class="progress" id="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+
+  <header class="topbar" id="nav">
+    <div class="flag-strip" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="topbar-inner">
+      <a class="brand" href="./"><img class="brand-sun" src="soleil.svg" alt="" width="28" height="28">Histoire du Kurdistan</a>
+      <nav class="desk-nav" aria-label="Pages du site">
+        <ul>
+          <li><a href="./">Accueil</a></li>
+          <li><a href="histoire.html">Histoire</a></li>
+          <li><a href="carte.html">Carte</a></li>
+          <li><a href="langues-religions.html">Langues</a></li>
+          <li><a href="culture.html">Culture</a></li>
+          <li><a href="diaspora.html">Diaspora</a></li>
+          <li><a href="quiz.html">Quiz</a></li>
+          <li><a href="jeux.html" aria-current="page">Jeux</a></li>
+          <li><a href="glossaire-sources.html">Glossaire</a></li>
+        </ul>
+      </nav>
+      <div class="nav-tools">
+        <button type="button" class="tool-btn" id="search-toggle" aria-expanded="false" aria-controls="search-panel" aria-label="Rechercher sur le site"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+        <button type="button" class="tool-btn" id="theme-toggle" aria-label="Activer le mode sombre" aria-pressed="false"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      </div>
+    </div>
+    <div class="search-panel" id="search-panel" hidden>
+      <form class="search-form" id="search-form" role="search" aria-label="Recherche sur le site">
+        <label for="search-input">Rechercher sur tout le site</label>
+        <div class="search-row">
+          <input type="search" id="search-input" autocomplete="off" placeholder="Ex. : Saladin, Newroz, dolma, tembûr…">
+          <button type="button" class="tool-btn" id="search-close" aria-label="Fermer la recherche">✕</button>
+        </div>
+      </form>
+      <p class="search-status" id="search-status" role="status" aria-live="polite"></p>
+      <ul class="search-results" id="search-results"></ul>
+    </div>
+  </header>
+
+  <header class="page-hero" id="haut">
+    <span class="sticker st-hero-a m-bob" aria-hidden="true"><img src="stickers/trophee.svg" alt="" width="100" height="100" decoding="async"></span>
+    <span class="sticker st-hero-b m-twinkle" aria-hidden="true"><img src="stickers/etincelle.svg" alt="" width="100" height="100" decoding="async"></span>
+    <span class="sticker st-hero-c m-spin" aria-hidden="true"><img src="stickers/boussole.svg" alt="" width="100" height="100" decoding="async"></span>
+    <span class="sparkles" aria-hidden="true"><span class="sparkle sp-1"></span><span class="sparkle sp-2"></span><span class="sparkle sp-3"></span><span class="sparkle sp-4"></span><span class="sparkle sp-5"></span><span class="sparkle sp-6"></span><span class="sparkle sp-7"></span><span class="sparkle sp-8"></span><span class="sparkle sp-9"></span><span class="sparkle sp-10"></span><span class="sparkle sp-11"></span><span class="sparkle sp-12"></span></span>
+    <div class="page-hero-inner">
+      <nav class="breadcrumb" aria-label="Fil d'Ariane">
+        <ol>
+          <li><a href="./">Accueil</a></li>
+          <li aria-current="page">Jeux</li>
+        </ol>
+      </nav>
+      <p class="page-emoji" aria-hidden="true">🎮</p>
+      <h1>Mini-jeux du Kurdistan</h1>
+      <p class="lead">Quatre mini-jeux pour jouer et apprendre : un Memory en stickers, un défi géo sur les quatre régions, une frise à remettre dans l'ordre et un mot mystère kurde. Vos records restent sur votre appareil.</p>
+      <div class="hero-actions">
+        <button type="button" class="btn btn-ghost" id="share-btn" hidden>Partager cette page</button>
+      </div>
+      <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section id="jeux" class="section jeux-section" aria-labelledby="jeux-titre">
+      <span class="sticker st-margin m-bob" aria-hidden="true"><img src="stickers/trophee.svg" alt="" width="100" height="100" decoding="async"></span>
+      <h2 id="jeux-titre">Choisissez un jeu</h2>
+      <p class="prose">Memory du Kurdistan, Quelle région ? (défi géo), Remets l'Histoire dans l'ordre et Mot mystère kurde : quatre mini-jeux pour réviser en s'amusant, avec vos records gardés sur votre appareil.</p>
+      <div class="jeu-tabs" role="tablist" aria-label="Choisir un mini-jeu">
+          <button type="button" class="jeu-tab" role="tab" id="jeu-tab-memory" data-jeu="memory" aria-controls="jeu-stage" aria-selected="false"><span class="jeu-tab-emoji" aria-hidden="true">🃏</span><span class="jeu-tab-title">Memory du Kurdistan</span><span class="jeu-tab-desc">Retrouvez les paires de stickers</span></button>
+          <button type="button" class="jeu-tab" role="tab" id="jeu-tab-geo" data-jeu="geo" aria-controls="jeu-stage" aria-selected="false"><span class="jeu-tab-emoji" aria-hidden="true">🧭</span><span class="jeu-tab-title">Quelle région ?</span><span class="jeu-tab-desc">Bakur, Başûr, Rojhilat ou Rojava</span></button>
+          <button type="button" class="jeu-tab" role="tab" id="jeu-tab-ordre" data-jeu="ordre" aria-controls="jeu-stage" aria-selected="false"><span class="jeu-tab-emoji" aria-hidden="true">⏳</span><span class="jeu-tab-title">Remets l'Histoire dans l'ordre</span><span class="jeu-tab-desc">Classez 4 événements</span></button>
+          <button type="button" class="jeu-tab" role="tab" id="jeu-tab-mot" data-jeu="mot" aria-controls="jeu-stage" aria-selected="false"><span class="jeu-tab-emoji" aria-hidden="true">☀️</span><span class="jeu-tab-title">Mot mystère kurde</span><span class="jeu-tab-desc">Devinez le mot lettre par lettre</span></button>
+      </div>
+      <div class="jeu-stage" id="jeu-stage" role="tabpanel" tabindex="-1" aria-labelledby="jeu-tab-memory"></div>
+      <div class="confetti" id="jeux-confetti" aria-hidden="true" hidden><i class="cf cf-1"></i><i class="cf cf-2"></i><i class="cf cf-3"></i><i class="cf cf-4"></i><i class="cf cf-5"></i><i class="cf cf-6"></i><i class="cf cf-7"></i><i class="cf cf-8"></i><i class="cf cf-9"></i><i class="cf cf-10"></i><i class="cf cf-11"></i><i class="cf cf-12"></i><i class="cf cf-13"></i><i class="cf cf-14"></i><i class="cf cf-15"></i><i class="cf cf-16"></i><i class="cf cf-17"></i><i class="cf cf-18"></i><i class="cf cf-19"></i><i class="cf cf-20"></i><i class="cf cf-21"></i><i class="cf cf-22"></i><i class="cf cf-23"></i><i class="cf cf-24"></i><i class="cf cf-25"></i><i class="cf cf-26"></i><i class="cf cf-27"></i><i class="cf cf-28"></i><i class="cf cf-29"></i><i class="cf cf-30"></i><i class="cf cf-31"></i><i class="cf cf-32"></i><i class="cf cf-33"></i><i class="cf cf-34"></i><i class="cf cf-35"></i><i class="cf cf-36"></i></div>
+      <noscript>
+        <p>Les mini-jeux nécessitent JavaScript. En attendant, voici ce qu'ils proposent :</p>
+        <ul class="jeu-noscript">
+        <li><h3>🃏 Memory du Kurdistan</h3><p>Retournez les stickers du site (soleil, montagnes, flamme de Newroz, tembûr…) et retrouvez les paires, en 6 ou 8 paires. Comptez vos coups et battez votre record.</p></li>
+        <li><h3>🧭 Quelle région ?</h3><p>Dix villes kurdes, un indice : touchez la bonne région parmi Bakur (Turquie), Başûr (Irak), Rojhilat (Iran) et Rojava (Syrie). Gardez votre série !</p></li>
+        <li><h3>⏳ Remets l'Histoire dans l'ordre</h3><p>Quatre événements de l'histoire kurde sont mélangés : échangez-les en touchant deux cartes ou avec les flèches, puis vérifiez les dates.</p></li>
+        <li><h3>☀️ Mot mystère kurde</h3><p>Un indice culturel, un clavier A–Z : trouvez le mot kurde en moins de six erreurs, représentées par les rayons du soleil.</p></li>
+        </ul>
+      </noscript>
+      <p class="caption jeux-links">Pour aller plus loin : <a href="quiz.html">les 9 quiz</a>, <a href="carte.html">la carte des 30 villes</a> et <a href="histoire.html">la frise chronologique</a>.</p>
+    </section>
+  </main>
+
+  <nav class="page-next" aria-label="Pages précédente et suivante">
+    <a class="prev" href="quiz.html" rel="prev"><small>← Page précédente</small><span>Quiz</span></a>
+    <a class="next" href="glossaire-sources.html" rel="next"><small>Page suivante →</small><span>Glossaire et sources</span></a>
+  </nav>
+
+  <footer class="footer">
+    <div class="flag-strip" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="footer-inner">
+      <p class="footer-brand"><img class="footer-sun" src="soleil.svg" alt="" width="24" height="24"> Histoire du Kurdistan</p>
+      <nav aria-label="Pied de page">
+        <a href="./">Accueil</a>
+        <a href="histoire.html">Histoire</a>
+        <a href="carte.html">Carte</a>
+        <a href="langues-religions.html">Langues et religions</a>
+        <a href="culture.html">Culture</a>
+        <a href="diaspora.html">Diaspora</a>
+        <a href="quiz.html">Quiz</a>
+        <a href="jeux.html">Jeux</a>
+        <a href="glossaire-sources.html">Glossaire et sources</a>
+      </nav>
+      <p>Site informatif · © <span id="year">2026</span> · <a href="#haut">Retour en haut ↑</a></p>
+    </div>
+  </footer>
+
+  <a class="to-top" id="to-top" href="#haut" aria-label="Retour en haut de la page" hidden>↑</a>
+
+  <nav class="tabbar" aria-label="Navigation principale">
+    <a class="tab" href="./"><span class="tab-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></span><span>Accueil</span></a>
+    <a class="tab" href="histoire.html"><span class="tab-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/><path d="M9 8h6"/></svg></span><span>Histoire</span></a>
+    <a class="tab" href="carte.html"><span class="tab-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg></span><span>Carte</span></a>
+    <a class="tab" href="culture.html"><span class="tab-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></span><span>Culture</span></a>
+    <button type="button" class="tab is-current" data-menu-open aria-controls="menu-sheet" aria-expanded="false"><span class="tab-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></span><span>Plus</span></button>
+  </nav>
+
+  <div class="menu-backdrop" id="menu-backdrop" hidden></div>
+  <div class="menu-sheet" id="menu-sheet" role="dialog" aria-modal="true" aria-labelledby="menu-title" hidden>
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <p class="sheet-title" id="menu-title">Toutes les pages</p>
+      <button type="button" class="tool-btn sheet-close" id="menu-close" aria-label="Fermer le menu">✕</button>
+    </div>
+    <ul class="sheet-list">
+      <li><a href="./"><span class="sheet-emoji" aria-hidden="true">🏠</span><span><strong>Accueil</strong><small>Accueil, chiffres clés et faits étonnants</small></span></a></li>
+      <li><a href="histoire.html"><span class="sheet-emoji" aria-hidden="true">📜</span><span><strong>Histoire</strong><small>Frise de 60 étapes, quatre régions, 24 personnages</small></span></a></li>
+      <li><a href="carte.html"><span class="sheet-emoji" aria-hidden="true">🗺️</span><span><strong>Carte</strong><small>Carte interactive de 30 villes</small></span></a></li>
+      <li><a href="langues-religions.html"><span class="sheet-emoji" aria-hidden="true">🗣️</span><span><strong>Langues et religions</strong><small>Kurmandji, sorani, alphabets, lexique et religions</small></span></a></li>
+      <li><a href="culture.html"><span class="sheet-emoji" aria-hidden="true">🎶</span><span><strong>Culture</strong><small>Newroz, cuisine, musique, artisanat et proverbes</small></span></a></li>
+      <li><a href="diaspora.html"><span class="sheet-emoji" aria-hidden="true">🌍</span><span><strong>Diaspora</strong><small>Europe, France, Caucase et Asie centrale</small></span></a></li>
+      <li><a href="quiz.html"><span class="sheet-emoji" aria-hidden="true">🎯</span><span><strong>Quiz</strong><small>9 quiz, 90 questions, trois niveaux</small></span></a></li>
+      <li><a href="jeux.html" aria-current="page"><span class="sheet-emoji" aria-hidden="true">🎮</span><span><strong>Jeux</strong><small>Memory, défi géo, frise à ordonner et mot mystère</small></span></a></li>
+      <li><a href="glossaire-sources.html"><span class="sheet-emoji" aria-hidden="true">📚</span><span><strong>Glossaire et sources</strong><small>Mots clés expliqués et 64 sources</small></span></a></li>
+    </ul>
+  </div>
+
+  <script defer src="places.js"></script>
+  <script defer src="jeux-data.js"></script>
+  <script defer src="jeux.js"></script>
+  <script defer src="app.js"></script>
+  <script data-goatcounter="https://histoirekurde.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

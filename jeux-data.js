@@ -1,0 +1,103 @@
+// Données des mini-jeux de la page jeux.html (fichier externe, compatible CSP).
+var JEUX_DATA = {
+  // Memory : stickers du site et petit fait culturel révélé à la victoire
+  memory: [
+    { s: "soleil", n: "Soleil", f: "Le soleil à 21 rayons figure au centre du drapeau kurde ; il est aussi le symbole de Newroz, la fête du printemps." },
+    { s: "montagnes", n: "Montagnes", f: "« Les Kurdes n'ont pas d'amis, sauf les montagnes » : un proverbe kurde célèbre qui rappelle le rôle de refuge des montagnes du Zagros et du Taurus." },
+    { s: "flamme", n: "Flamme de Newroz", f: "À Newroz, le 21 mars, on allume des feux pour célébrer le printemps et, selon la légende, la victoire du forgeron Kawa sur le tyran Zahhak." },
+    { s: "grenade", n: "Grenade", f: "La grenade, fruit très présent dans la cuisine et les jardins du Kurdistan, est un symbole ancien de fertilité et d'abondance." },
+    { s: "tulipe", n: "Tulipe", f: "Au printemps, les prairies de montagne du Kurdistan se couvrent de fleurs ; la tulipe sauvage est l'une des fleurs associées à Newroz." },
+    { s: "the", n: "Thé", f: "Le thé (çay) se sert dans de petits verres en forme de tulipe et accompagne les conversations, les visites et les repas." },
+    { s: "tembur", n: "Tembûr", f: "Le tembûr est un luth à long manche, instrument sacré des Yârsâns (Ahl-e Haqq), joué notamment dans la région de Kermanshah." },
+    { s: "boussole", n: "Boussole", f: "Le Kurdistan s'étend sur quatre pays : Bakur (Turquie), Başûr (Irak), Rojhilat (Iran) et Rojava (Syrie)." },
+    { s: "trophee", n: "Trophée", f: "Bravo ! Vous pouvez maintenant tester vos connaissances avec les 9 quiz du site." },
+    { s: "livre", n: "Livre", f: "Mem û Zîn, poème d'amour d'Ehmedê Xanî achevé en 1692, est l'une des grandes œuvres de la littérature kurde." },
+    { s: "parchemin", n: "Parchemin", f: "Le Cherefname, écrit en persan en 1597 par Cheref Khan de Bitlis, raconte l'histoire des dynasties et principautés kurdes." },
+    { s: "etincelle", n: "Étincelle", f: "Les dengbêj sont des chanteurs et conteurs qui transmettent de mémoire épopées, récits et chants d'amour." }
+  ],
+
+  // Indices pour « Quelle région ? » (par identifiant de ville de places.js) ; le pays n'y figure jamais.
+  geoHints: {
+    diyarbakir: "Ses remparts de basalte noir sont inscrits au patrimoine mondial de l'UNESCO.",
+    cizre: "Siège de l'émirat de Botan, sur le Tigre.",
+    bitlis: "Ville natale de Cheref Khan, auteur du Cherefname.",
+    van: "Ville au bord d'un grand lac salé des montagnes.",
+    erbil: "Capitale de la Région autonome du Kurdistan, avec une citadelle classée par l'UNESCO.",
+    sulaymaniyah: "Grand centre culturel du sorani, fondée en 1784 par les Baban.",
+    dohuk: "Chef-lieu d'une province de la Région du Kurdistan.",
+    kirkuk: "Ville pétrolière disputée, reprise par Bagdad en 2017.",
+    halabja: "Bombardée aux armes chimiques le 16 mars 1988.",
+    mahabad: "Capitale de la république kurde de 1946.",
+    sanandaj: "Chef-lieu de la province du Kurdistan.",
+    kermanshah: "Grande ville de l'ouest du pays, proche des sites sassanides de Taq-e Bostan.",
+    qamishli: "Principale ville kurde du Nord-Est, dans la Djézireh.",
+    kobani: "Assiégée par l'État islamique en 2014–2015.",
+    afrin: "Principale ville de la région kurde du nord-ouest du pays.",
+    mardin: "Vieille ville perchée sur un éperon rocheux dominant la plaine de Mésopotamie.",
+    batman: "Ville pétrolière traversée par une rivière du même nom.",
+    sirnak: "Chef-lieu de province proche de Cizre, dans les montagnes.",
+    hakkari: "Ville de haute montagne, siège d'un émirat kurde à l'époque ottomane.",
+    tunceli: "Au cœur de l'ancienne région de Dersim ; région majoritairement alévie.",
+    agri: "Chef-lieu de la province où se dresse le mont Ararat.",
+    zakho: "Ville frontalière connue pour son vieux pont de pierre.",
+    akre: "Ville bâtie à flanc de montagne, célèbre pour ses célébrations de Newroz.",
+    rawanduz: "Ancienne capitale de l'émirat de Soran, près d'un canyon.",
+    sinjar: "Au pied d'une montagne, foyer historique des Yézidis, attaqué en août 2014.",
+    ilam: "Chef-lieu de la province d'Ilam, dans le sud du Kurdistan iranien.",
+    bukan: "Ville de la région historique de Mukriyan.",
+    piranshahr: "Ville proche de la frontière irakienne, au sud de Mahabad.",
+    hasakah: "Chef-lieu du gouvernorat de Hassaké, dans la Djézireh.",
+    amuda: "Ville kurde proche de la frontière turque, à l'ouest de Qamichli."
+  },
+
+  // « Remets l'Histoire dans l'ordre » : dates non ambiguës, bien séparées dans le temps
+  ordre: [
+    { y: -401, d: "Vers 401 av. J.-C.", t: "Xénophon et les Dix Mille traversent le pays des Kardouques" },
+    { y: 1071, d: "1071", t: "Bataille de Manzikert et arrivée des Turcs seldjoukides" },
+    { y: 1187, d: "1187", t: "Saladin reprend Jérusalem après la bataille de Hattin" },
+    { y: 1514, d: "1514", t: "Bataille de Tchaldiran entre Ottomans et Safavides" },
+    { y: 1597, d: "1597", t: "Cheref Khan achève le Cherefname" },
+    { y: 1692, d: "1692", t: "Ehmedê Xanî achève Mem û Zîn" },
+    { y: 1898, d: "22 avril 1898", t: "Parution du premier numéro du journal Kurdistan au Caire" },
+    { y: 1920, d: "10 août 1920", t: "Signature du traité de Sèvres" },
+    { y: 1923, d: "24 juillet 1923", t: "Signature du traité de Lausanne" },
+    { y: 1925, d: "1925", t: "Révolte du cheikh Saïd" },
+    { y: 1946, d: "Janvier 1946", t: "Proclamation de la république de Mahabad" },
+    { y: 1961, d: "1961", t: "Début de la guerre menée par Mustafa Barzani en Irak" },
+    { y: 1978, d: "1978", t: "Fondation du PKK" },
+    { y: 1988, d: "16 mars 1988", t: "Bombardement chimique de Halabja" },
+    { y: 1991, d: "1991", t: "Mise en place d'une zone protégée au nord de l'Irak après la guerre du Golfe" },
+    { y: 1999, d: "15 février 1999", t: "Arrestation d'Abdullah Öcalan" },
+    { y: 2003, d: "2003", t: "Chute de Saddam Hussein" },
+    { y: 2005, d: "2005", t: "La Constitution irakienne reconnaît la Région du Kurdistan" },
+    { y: 2014, d: "Août 2014", t: "Attaque de l'État islamique contre les Yézidis du Sindjar" },
+    { y: 2017, d: "25 septembre 2017", t: "Référendum d'indépendance de la Région du Kurdistan" },
+    { y: 2022, d: "Septembre 2022", t: "« Jin, jiyan, azadî » : mort de Jina Mahsa Amini et début du soulèvement" },
+    { y: 2024, d: "Décembre 2024", t: "Chute du régime de Bachar al-Assad" }
+  ],
+
+  // « Mot mystère kurde » : mots normalisés A–Z sans accents
+  mots: [
+    { w: "NEWROZ", c: "Fête", h: "La fête du printemps, célébrée le 21 mars autour de grands feux.", e: "Newroz (« nouveau jour ») marque le début de l'année et du printemps. On y allume des feux en souvenir de la légende du forgeron Kawa, vainqueur du tyran Zahhak." },
+    { w: "TEMBUR", c: "Musique", h: "Luth à long manche, instrument sacré des Yârsâns.", e: "Le tembûr (tanbur) accompagne la musique kurde et les cérémonies des Yârsâns (Ahl-e Haqq), surtout dans la région de Kermanshah." },
+    { w: "ZAGROS", c: "Géographie", h: "La grande chaîne de montagnes qui traverse le Kurdistan.", e: "Le Zagros s'étend du nord-ouest de l'Iran au sud-est de la Turquie et au nord de l'Irak ; ses montagnes ont longtemps servi de refuge aux populations kurdes." },
+    { w: "ERBIL", c: "Ville", h: "Capitale de la Région du Kurdistan d'Irak, célèbre pour sa citadelle.", e: "Erbil (Hewlêr en kurde) est l'une des plus anciennes villes habitées sans interruption ; sa citadelle est inscrite au patrimoine mondial de l'UNESCO depuis 2014." },
+    { w: "DOLMA", c: "Cuisine", h: "Légumes farcis de riz, d'herbes et parfois de viande.", e: "Les dolma (feuilles de vigne, courgettes, poivrons, oignons farcis) sont un grand classique des tables kurdes et de toute la région." },
+    { w: "DENGBEJ", c: "Musique", h: "Chanteur-conteur qui transmet de mémoire épopées et récits.", e: "Les dengbêj chantent sans instrument des histoires d'amour, de guerre et de migration ; cet art de la parole chantée est un pilier de la culture kurde." },
+    { w: "MAHABAD", c: "Histoire", h: "Ville d'Iran, capitale d'une éphémère république kurde en 1946.", e: "La république de Mahabad, proclamée en janvier 1946 sous la présidence de Qazi Muhammad, a duré moins d'un an avant d'être reprise par l'armée iranienne." },
+    { w: "PESHMERGA", c: "Histoire", h: "« Ceux qui affrontent la mort » : les combattants kurdes d'Irak.", e: "Les peshmergas sont les forces armées kurdes d'Irak ; ils ont combattu l'État islamique aux côtés de la coalition internationale à partir de 2014." },
+    { w: "KURMANDJI", c: "Langue", h: "La langue kurde la plus parlée, surtout au nord.", e: "Le kurmandji est parlé par la majorité des Kurdes, surtout en Turquie, en Syrie et dans le nord de l'Irak ; il s'écrit avec l'alphabet latin." },
+    { w: "SORANI", c: "Langue", h: "Langue kurde parlée surtout autour de Souleimaniye et en Iran.", e: "Le sorani (kurde central) s'écrit avec un alphabet dérivé de l'arabe ; il est langue officielle de la Région du Kurdistan avec le kurmandji." },
+    { w: "SALADIN", c: "Personnage", h: "Sultan kurde, fondateur de la dynastie des Ayyoubides.", e: "Saladin (Selahedîn, 1137–1193), né à Tikrit dans une famille kurde, fonda la dynastie ayyoubide et reprit Jérusalem en 1187." },
+    { w: "HALABJA", c: "Histoire", h: "Ville irakienne bombardée aux armes chimiques en 1988.", e: "Le 16 mars 1988, l'aviation irakienne bombarda Halabja aux armes chimiques, faisant environ 5 000 morts, en pleine campagne Anfal." },
+    { w: "ZIRNE", c: "Musique", h: "Hautbois populaire des fêtes et des mariages.", e: "La zirne (ou zurna) se joue souvent avec le tambour davul pour accompagner la danse collective, la govend, lors des fêtes." },
+    { w: "KILIM", c: "Artisanat", h: "Tapis tissé à plat, aux motifs géométriques colorés.", e: "Les kilims kurdes, tissés à la main, se distinguent par leurs motifs géométriques et leurs couleurs vives ; le tissage est un savoir-faire transmis de génération en génération." },
+    { w: "DIYARBAKIR", c: "Ville", h: "Grande ville kurde de Turquie, entourée de remparts de basalte.", e: "Diyarbakır (Amed en kurde) fut la capitale des Marwanides au Moyen Âge ; ses remparts et ses jardins de l'Hevsel sont inscrits à l'UNESCO." },
+    { w: "ROJAVA", c: "Géographie", h: "« L'Ouest » en kurde : la partie syrienne du Kurdistan.", e: "Rojava désigne le Kurdistan syrien, au nord et au nord-est de la Syrie, avec des villes comme Qamichli, Kobané et Afrin." },
+    { w: "KAWA", c: "Légende", h: "Le forgeron de la légende de Newroz.", e: "Selon la légende, le forgeron Kawa renversa le tyran Zahhak ; les feux allumés sur les montagnes annoncèrent sa victoire et sont devenus le symbole de Newroz." },
+    { w: "GOVEND", c: "Danse", h: "La danse collective en cercle ou en ligne.", e: "La govend se danse en se tenant par les mains ou les petits doigts, lors des mariages et des fêtes, au son de la zirne et du davul." },
+    { w: "KOBANE", c: "Ville", h: "Ville syrienne assiégée par l'État islamique en 2014–2015.", e: "La bataille de Kobané (2014–2015) devint un symbole de la résistance kurde contre l'État islamique." },
+    { w: "LALE", c: "Culture", h: "Le nom kurde de la tulipe.", e: "La lale (tulipe) fleurit au printemps dans les montagnes et les jardins ; elle est associée au renouveau de Newroz." },
+    { w: "CIZRE", c: "Ville", h: "Ville sur le Tigre, ancien siège de l'émirat de Botan.", e: "Cizre (Cizîr) fut le siège de l'émirat de Botan et le foyer du poète Melayê Cizîrî." }
+  ]
+};
