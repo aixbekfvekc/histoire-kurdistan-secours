@@ -419,12 +419,18 @@
       resultEl.hidden = true;
       optsEl.hidden = false;
       if (!first) qEl.focus(); else qEl.focus({ preventScroll: false });
+      if (!reduceMotion) {
+        playEl.classList.remove("q-enter");
+        void playEl.offsetWidth;
+        playEl.classList.add("q-enter");
+      }
       if (first) box.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
     }
 
     function answer(k) {
       if (answered) return;
       answered = true;
+      playEl.classList.remove("q-enter");
       var q = questions[i];
       var btns = optsEl.querySelectorAll("button");
       Array.prototype.forEach.call(btns, function (b, j) {
@@ -432,8 +438,13 @@
         if (q.opts[j].ok) { b.classList.add("correct"); b.appendChild(el("span", "sr-only", " (bonne réponse)")); }
         if (j === k && !q.opts[j].ok) { b.classList.add("wrong"); b.appendChild(el("span", "sr-only", " (votre réponse, incorrecte)")); }
       });
-      if (q.opts[k].ok) { score++; fbEl.textContent = "Bonne réponse ! " + q.e; fbEl.classList.add("ok"); }
-      else { fbEl.textContent = "Mauvaise réponse. " + q.e; fbEl.classList.add("ko"); }
+      if (q.opts[k].ok) {
+        score++; fbEl.textContent = "Bonne réponse ! " + q.e; fbEl.classList.add("ok");
+        if (!reduceMotion && btns[k]) { btns[k].classList.remove("pop-ok"); void btns[k].offsetWidth; btns[k].classList.add("pop-ok"); }
+      } else {
+        fbEl.textContent = "Mauvaise réponse. " + q.e; fbEl.classList.add("ko");
+        if (!reduceMotion && btns[k]) { btns[k].classList.remove("shake-ko"); void btns[k].offsetWidth; btns[k].classList.add("shake-ko"); }
+      }
       stepEl.textContent = stepEl.textContent.replace(/Score : \d+/, "Score : " + score);
       if (i < questions.length - 1) { nextB.hidden = false; nextB.focus(); }
       else { finish(); }
@@ -455,6 +466,11 @@
       scoreEl.hidden = false;
       resultEl.hidden = false;
       restartB.hidden = false;
+      var confetti = document.getElementById("quiz-confetti");
+      if (confetti) {
+        confetti.hidden = true;
+        if (!reduceMotion && ratio >= 0.7) { void confetti.offsetWidth; confetti.hidden = false; }
+      }
       restartB.focus();
     }
 
@@ -821,7 +837,7 @@
 
   (function initReveal() {
     if (reduceMotion || !("IntersectionObserver" in window)) return;
-    var items = document.querySelectorAll(".section > h2, .section > .prose, .page-card, .hero-stats li, .page-next a");
+    var items = document.querySelectorAll(".section > h2, .section > .prose, .section > .sub, .page-card, .hero-stats li, .page-next a, .card, .figure, .region, .facts > div, .numbers > li, .quiz-card, .sources > li, .dyk, .recipe, .glossary > div");
     if (!items.length) return;
     root.classList.add("js-reveal");
     var io = new IntersectionObserver(function (entries) {
@@ -829,7 +845,39 @@
         if (en.isIntersecting) { en.target.classList.add("is-visible"); io.unobserve(en.target); }
       });
     }, { rootMargin: "0px 0px -6% 0px" });
+    // décalage progressif entre éléments voisins d'un même groupe
+    Array.prototype.forEach.call(items, function (n) {
+      var sibs = n.parentNode ? Array.prototype.indexOf.call(n.parentNode.children, n) : 0;
+      var d = Math.min(sibs, 6);
+      if (d > 0 && n.parentNode && n.parentNode.children.length > 1) n.classList.add("rd-" + d);
+    });
     Array.prototype.forEach.call(items, function (n) { n.classList.add("reveal"); io.observe(n); });
+  })();
+
+  // ---- Chiffres clés de l'accueil : comptage animé ----
+  (function initCounters() {
+    var nums = document.querySelectorAll(".hero-stats strong");
+    if (!nums.length || reduceMotion || !("IntersectionObserver" in window) || !window.requestAnimationFrame) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        io.unobserve(en.target);
+        var node = en.target;
+        var target = parseInt(node.textContent, 10);
+        if (isNaN(target)) return;
+        var dur = 1400, t0 = null;
+        function step(ts) {
+          if (t0 === null) t0 = ts;
+          var k = Math.min(1, (ts - t0) / dur);
+          var eased = 1 - Math.pow(1 - k, 3);
+          node.textContent = String(Math.round(target * eased));
+          if (k < 1) window.requestAnimationFrame(step); else { node.textContent = String(target); node.classList.add("counted"); }
+        }
+        node.textContent = "0";
+        window.requestAnimationFrame(step);
+      });
+    }, { threshold: 0.4 });
+    Array.prototype.forEach.call(nums, function (n) { io.observe(n); });
   })();
 
   // ---- Stickers : petit rebond au toucher (le survol est géré en CSS) ----
