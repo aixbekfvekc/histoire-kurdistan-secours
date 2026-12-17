@@ -535,3 +535,37 @@ input[type="search"] { width: 100%; font: inherit; font-size: 1rem; padding: 10p
 @media print { .dyk-actions, .quiz, #share-btn { display: none !important; } .tl-more p { display: block; } }
 
 [hidden] { display: none !important; }
+
+/* ===== Ajouts MA-8c : carrousels à balayage horizontal ===== */
+.carousel { position: relative; min-width: 0; }
+.swipe-track { display: flex !important; grid-template-columns: none !important; gap: 14px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; scrollbar-width: none; padding: 4px 2px 8px; scroll-padding-inline: 2px; }
+.swipe-track::-webkit-scrollbar { display: none; }
+.swipe-track > * { flex: 0 0 auto; scroll-snap-align: start; min-width: 0; }
+.swipe-track > li { scroll-snap-align: start; }
+.figures.swipe-track > .figure, .regions.swipe-track > .region, .cards.swipe-track > .card { width: 84%; }
+.numbers.swipe-track > li { width: 62%; }
+.table-wrap.swipe-track > table { width: max-content; min-width: 100%; max-width: none; scroll-snap-align: none; }
+.dyk-track.swipe-track { gap: 14px; padding: 0; margin: 0 0 14px; }
+.dyk-track.swipe-track > .dyk-text { width: 100%; margin: 0; min-height: 3.4em; display: flex; align-items: center; }
+.carousel-controls { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 6px; }
+.carousel-controls[hidden] { display: none !important; }
+.carousel-arrow { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--green-dark); font-size: 1.1rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.carousel-arrow:hover:not(:disabled) { border-color: var(--green); }
+.carousel-arrow:disabled { opacity: .35; cursor: default; }
+.carousel-dots { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: center; max-width: 60%; }
+.carousel-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--line); transition: width .2s, background .2s; }
+.carousel-dot.active { background: var(--green); width: 20px; border-radius: 6px; }
+.dyk .carousel-controls { margin-top: 0; }
+.dyk .carousel-controls .carousel-arrow { display: none; }
+@media (min-width: 640px) {
+  .figures.swipe-track > .figure, .cards.swipe-track > .card { width: 46%; }
+  .regions.swipe-track > .region { width: 60%; }
+  .numbers.swipe-track > li { width: 38%; }
+}
+@media (min-width: 960px) {
+  .figures.swipe-track > .figure { width: 31%; }
+  .numbers.swipe-track > li { width: 27%; }
+}
+#quiz-play, #timeline { touch-action: pan-y pinch-zoom; }
+.carousel-dots { flex-wrap: nowrap; max-width: none; gap: 5px; }
+.carousel-dot { width: 7px; height: 7px; }

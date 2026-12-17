@@ -1,5 +1,6 @@
 (function () {
   "use strict";
+  var carouselRefreshers = [];
   var CAT_CLASS = { "Turquie": "turquie", "Irak": "irak", "Iran": "iran", "Syrie": "syrie" };
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -554,36 +555,60 @@
   })();
 
 
-  // ---- Le saviez-vous ? ----
+  // ---- Le saviez-vous ? (carrousel à balayage) ----
   (function initDyk() {
-    var textEl = document.getElementById("dyk-text");
-    if (!textEl || typeof FACTS === "undefined" || !FACTS.length) return;
+    var track = document.getElementById("dyk-track");
+    if (!track || typeof FACTS === "undefined" || !FACTS.length) return;
     var countEl = document.getElementById("dyk-count");
-    var order = [], pos = -1, timer = null;
-    function reshuffle() {
-      order = FACTS.map(function (_, k) { return k; });
-      for (var k = order.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)); var t = order[k]; order[k] = order[j]; order[j] = t; }
-    }
-    function show(i) {
-      pos = (i + order.length) % order.length;
-      textEl.textContent = FACTS[order[pos]];
+    var liveEl = document.getElementById("dyk-live");
+    var order = FACTS.map(function (_, k) { return k; });
+    for (var k = order.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)); var t = order[k]; order[k] = order[j]; order[j] = t; }
+    track.innerHTML = "";
+    order.forEach(function (idx, n) {
+      var p = el("p", "dyk-text", FACTS[idx]);
+      p.setAttribute("role", "group");
+      p.setAttribute("aria-roledescription", "fait");
+      p.setAttribute("aria-label", (n + 1) + " sur " + order.length);
+      track.appendChild(p);
+    });
+    var car = makeCarousel(track, "Le saviez-vous ?");
+    var pos = 0, timer = null, paused = false;
+    function width() { return track.clientWidth; }
+    function updateCount() {
+      pos = Math.max(0, Math.min(order.length - 1, Math.round(track.scrollLeft / width())));
       countEl.textContent = (pos + 1) + " / " + order.length;
+    }
+    function goTo(n, announce) {
+      pos = (n + order.length) % order.length;
+      track.scrollTo({ left: pos * width(), behavior: reduceMotion ? "auto" : "smooth" });
+      countEl.textContent = (pos + 1) + " / " + order.length;
+      if (announce && liveEl) liveEl.textContent = "Fait " + (pos + 1) + " sur " + order.length + " : " + track.children[pos].textContent;
     }
     function schedule() {
       if (timer) clearInterval(timer);
       if (reduceMotion) return;
-      timer = setInterval(function () { if (!document.hidden) show(pos + 1); }, 12000);
+      timer = setInterval(function () { if (!document.hidden && !paused) goTo(pos + 1, false); }, 12000);
     }
-    reshuffle();
-    show(0);
-    schedule();
-    document.getElementById("dyk-next").addEventListener("click", function () { show(pos + 1); schedule(); });
-    document.getElementById("dyk-prev").addEventListener("click", function () { show(pos - 1); schedule(); });
+    function pause() { paused = true; }
+    function resume() { paused = false; schedule(); }
+    track.addEventListener("scroll", function () { window.requestAnimationFrame(updateCount); }, { passive: true });
+    document.getElementById("dyk-next").addEventListener("click", function () { goTo(pos + 1, true); schedule(); });
+    document.getElementById("dyk-prev").addEventListener("click", function () { goTo(pos - 1, true); schedule(); });
+    track.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); goTo(pos + 1, true); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); goTo(pos - 1, true); }
+    });
     var card = document.getElementById("dyk");
-    card.addEventListener("mouseenter", function () { if (timer) clearInterval(timer); });
-    card.addEventListener("mouseleave", schedule);
-    card.addEventListener("focusin", function () { if (timer) clearInterval(timer); });
-    card.addEventListener("focusout", schedule);
+    card.addEventListener("mouseenter", pause);
+    card.addEventListener("mouseleave", resume);
+    card.addEventListener("focusin", pause);
+    card.addEventListener("focusout", resume);
+    card.addEventListener("touchstart", pause, { passive: true });
+    card.addEventListener("touchend", function () { setTimeout(resume, 6000); }, { passive: true });
+    card.addEventListener("touchcancel", resume, { passive: true });
+    updateCount();
+    schedule();
+    if (car) car.refresh();
   })();
 
   // ---- Partage ----
@@ -606,6 +631,126 @@
       }
     });
   })();
+
+
+  // ---- Carrousels à balayage horizontal (scroll-snap) ----
+  if (!window.__noop) {}
+  function makeCarousel(track, label) {
+    if (!track || track.children.length < 2 || track.closest(".carousel")) return null;
+    var wrap = el("div", "carousel");
+    track.parentNode.insertBefore(wrap, track);
+    wrap.appendChild(track);
+    track.classList.add("swipe-track");
+    if (!track.hasAttribute("tabindex")) track.setAttribute("tabindex", "0");
+    track.setAttribute("role", track.getAttribute("role") || "region");
+    track.setAttribute("aria-roledescription", "carrousel");
+    if (!track.hasAttribute("aria-label")) track.setAttribute("aria-label", label + ", balayez horizontalement pour voir la suite");
+    var controls = el("div", "carousel-controls");
+    var prev = el("button", "carousel-arrow", "←"); prev.type = "button"; prev.setAttribute("aria-label", label + " : précédent");
+    var next = el("button", "carousel-arrow", "→"); next.type = "button"; next.setAttribute("aria-label", label + " : suivant");
+    var dots = el("div", "carousel-dots"); dots.setAttribute("aria-hidden", "true");
+    controls.appendChild(prev); controls.appendChild(dots); controls.appendChild(next);
+    wrap.appendChild(controls);
+
+    function items() { return Array.prototype.filter.call(track.children, function (c) { return !c.hidden; }); }
+    function step() {
+      var it = items();
+      if (it.length < 2) return it.length ? it[0].getBoundingClientRect().width : track.clientWidth;
+      var d = it[1].offsetLeft - it[0].offsetLeft;
+      return d > 0 ? d : it[0].getBoundingClientRect().width;
+    }
+    function maxScroll() { return track.scrollWidth - track.clientWidth; }
+    function pages() { var st = step(); return st > 0 ? Math.max(1, Math.round(maxScroll() / st) + 1) : 1; }
+    function current() {
+      var st = step();
+      if (track.scrollLeft >= maxScroll() - 2) return pages() - 1;
+      return Math.max(0, Math.min(pages() - 1, Math.round(track.scrollLeft / st)));
+    }
+    function buildDots() {
+      var n = pages();
+      dots.innerHTML = "";
+      var shown = Math.min(n, 30);
+      for (var k = 0; k < shown; k++) dots.appendChild(el("span", "carousel-dot"));
+      dots.hidden = n < 2;
+      controls.hidden = maxScroll() < 4;
+    }
+    function update() {
+      var c = current(), n = pages();
+      var ds = dots.children;
+      var idx = n > ds.length && ds.length ? Math.round(c * (ds.length - 1) / (n - 1)) : c;
+      Array.prototype.forEach.call(ds, function (d, k) { d.classList.toggle("active", k === idx); });
+      prev.disabled = track.scrollLeft <= 2;
+      next.disabled = track.scrollLeft >= maxScroll() - 2;
+      wrap.classList.toggle("at-start", prev.disabled);
+      wrap.classList.toggle("at-end", next.disabled);
+    }
+    function go(dir) {
+      var target = Math.max(0, Math.min(maxScroll(), (current() + dir) * step()));
+      track.scrollTo({ left: target, behavior: reduceMotion ? "auto" : "smooth" });
+    }
+    prev.addEventListener("click", function () { go(-1); });
+    next.addEventListener("click", function () { go(1); });
+    track.addEventListener("keydown", function (e) {
+      if (e.target !== track) return;
+      if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
+    });
+    var raf = false;
+    track.addEventListener("scroll", function () {
+      if (!raf) { raf = true; window.requestAnimationFrame(function () { update(); raf = false; }); }
+    }, { passive: true });
+    function refresh() { buildDots(); update(); }
+    window.addEventListener("resize", refresh);
+    refresh();
+    carouselRefreshers.push(refresh);
+    return { track: track, go: go, refresh: refresh, current: current, pages: pages };
+  }
+  window.addEventListener("load", function () { carouselRefreshers.forEach(function (f) { f(); }); });
+
+  Array.prototype.forEach.call(document.querySelectorAll(".figures"), function (t) { makeCarousel(t, "Personnages"); });
+  Array.prototype.forEach.call(document.querySelectorAll(".regions"), function (t) { makeCarousel(t, "Les quatre parties du Kurdistan"); });
+  Array.prototype.forEach.call(document.querySelectorAll(".numbers"), function (t) { makeCarousel(t, "Chiffres clés"); });
+  Array.prototype.forEach.call(document.querySelectorAll(".cards"), function (t) {
+    var sec = t.closest("section");
+    var h = sec && sec.querySelector("h2");
+    makeCarousel(t, h ? h.textContent : "Cartes");
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".table-wrap"), function (t) {
+    var tb = t.querySelector("table");
+    var cap = tb && tb.querySelector("caption");
+    makeCarousel(t, "Tableau");
+  });
+
+
+  // ---- Balayage horizontal : quiz (question suivante) et frise (périodes) ----
+  function onSwipe(node, handler) {
+    if (!node) return;
+    var x0 = 0, y0 = 0, t0 = 0, tracking = false;
+    node.addEventListener("touchstart", function (e) {
+      if (e.touches.length !== 1) { tracking = false; return; }
+      x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; t0 = Date.now(); tracking = true;
+    }, { passive: true });
+    node.addEventListener("touchend", function (e) {
+      if (!tracking) return;
+      tracking = false;
+      var t = e.changedTouches[0];
+      var dx = t.clientX - x0, dy = t.clientY - y0;
+      if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5 || Date.now() - t0 > 1200) return;
+      handler(dx < 0 ? 1 : -1, e.target);
+    }, { passive: true });
+    node.addEventListener("touchcancel", function () { tracking = false; }, { passive: true });
+  }
+
+  onSwipe(document.getElementById("quiz-play"), function (dir) {
+    var nextB = document.getElementById("quiz-next");
+    if (dir === 1 && nextB && !nextB.hidden) nextB.click();
+  });
+
+  onSwipe(document.getElementById("timeline"), function (dir, target) {
+    if (target && target.closest && target.closest(".swipe-track")) return;
+    var n = currentIndex + dir;
+    if (n >= 0 && n < TABS.length) { showPeriod(n, false); tabs[n].focus({ preventScroll: true }); }
+  });
 
   // ---- Navigation : section active, ombre, retour en haut, progression ----
   var nav = document.getElementById("nav");
