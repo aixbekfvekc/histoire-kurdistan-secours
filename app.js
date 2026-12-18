@@ -277,9 +277,25 @@
       var m = L.marker([p.lat, p.lng], { icon: icon, title: p.label, alt: p.label, keyboard: true }).addTo(map);
       m.bindTooltip(p.label, { direction: "top", offset: [0, -8] });
       var pop = document.createElement("div");
+      var vp = (typeof VILLES !== "undefined") ? VILLES.filter(function (v) { return v.place === p.id; })[0] : null;
+      if (vp) {
+        var pf = el("figure", "popup-photo");
+        var pi = document.createElement("img");
+        pi.src = "photos/villes/" + vp.slug + ".jpg"; pi.alt = vp.alt; pi.width = 960; pi.height = 600; pi.loading = "lazy"; pi.decoding = "async";
+        pf.appendChild(pi);
+        pop.appendChild(pf);
+      }
       pop.appendChild(el("strong", "", p.label));
       pop.appendChild(el("p", "", p.detail));
-      m.bindPopup(pop);
+      if (vp) {
+        var pc = el("p", "popup-credit");
+        pc.appendChild(document.createTextNode("Photo : "));
+        var pa = el("a", "", vp.author); pa.href = vp.page; pa.target = "_blank"; pa.rel = "noopener";
+        pc.appendChild(pa);
+        pc.appendChild(document.createTextNode(", " + vp.lic));
+        pop.appendChild(pc);
+      }
+      m.bindPopup(pop, vp ? { className: "city-popup", maxWidth: 270, minWidth: 240 } : undefined);
       m.on("click", function () { selectPlace(p.id, false); });
       markers[p.id] = m;
       bounds.push([p.lat, p.lng]);
@@ -290,7 +306,15 @@
     mapEl.textContent = "La carte n'a pas pu être chargée. Choisissez une ville dans la liste pour voir ses informations.";
   }
   selectPlace(selected, false);
-  window.hkSelectPlace = function (id) { applyCountryFilter(""); selectPlace(id, true); };
+  window.hkSelectPlace = function (id, openPopup) {
+    applyCountryFilter(""); selectPlace(id, true);
+    if (openPopup && map) {
+      var mk = markers[id];
+      var mEl = document.getElementById("map");
+      if (mEl) mEl.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+      if (mk) setTimeout(function () { map.panTo(mk.getLatLng()); mk.openPopup(); }, reduceMotion ? 0 : 450);
+    }
+  };
   })();
 
   // ---- Glossaire : filtre ----
@@ -539,7 +563,7 @@
     var evt = params.get("evt"), lieu = params.get("lieu"), trouver = params.get("trouver");
     if (evt && window.hkShowEvent) { window.hkShowEvent(evt, params.get("titre") || ""); return true; }
     if (lieu && window.hkSelectPlace) {
-      window.hkSelectPlace(lieu);
+      window.hkSelectPlace(lieu, true);
       var c = document.getElementById("carte");
       if (c) c.scrollIntoView({ behavior: "auto" });
       return true;
@@ -1103,5 +1127,145 @@
       navigator.serviceWorker.register("./sw.js").catch(function () {});
     });
   }
+  // ---- MA-17 : photos des villes (fiche ville, bulles de la carte, galerie, visionneuse) ----
+  (function initVilles() {
+    if (typeof VILLES === "undefined") return;
+    var REGION_CLASS = { "Bakur": "turquie", "Başûr": "irak", "Rojhilat": "iran", "Rojava": "syrie" };
+    var bySlug = {}, byPlace = {};
+    VILLES.forEach(function (v) { bySlug[v.slug] = v; if (v.place) byPlace[v.place] = v; });
+    function label(v) { return v.fr === v.ku ? v.fr : v.fr + " (" + v.ku + ")"; }
+    function creditInto(node, v) {
+      node.textContent = "";
+      node.appendChild(document.createTextNode("Photo : "));
+      var a = el("a", "", v.author);
+      a.href = v.page; a.target = "_blank"; a.rel = "noopener";
+      node.appendChild(a);
+      node.appendChild(document.createTextNode(", " + v.lic + " · Wikimedia Commons"));
+    }
+
+    // Fiche de la ville sélectionnée (page carte)
+    var card = document.getElementById("place-card");
+    var fig = null;
+    if (card && document.getElementById("map")) {
+      fig = el("figure", "place-photo");
+      fig.hidden = true;
+      var fimg = document.createElement("img");
+      fimg.width = 960; fimg.height = 600; fimg.decoding = "async";
+      var fcap = document.createElement("figcaption");
+      fig.appendChild(fimg); fig.appendChild(fcap);
+      card.insertBefore(fig, card.firstChild);
+      var nameEl = document.getElementById("place-name");
+      var syncPhoto = function () {
+        var p = typeof PLACES !== "undefined" ? PLACES.filter(function (x) { return x.label === nameEl.textContent; })[0] : null;
+        var v = p && byPlace[p.id];
+        if (!v) { fig.hidden = true; return; }
+        fimg.src = "photos/villes/" + v.slug + ".jpg";
+        fimg.alt = v.alt;
+        creditInto(fcap, v);
+        fig.hidden = false;
+      };
+      if (nameEl) new MutationObserver(syncPhoto).observe(nameEl, { childList: true, characterData: true, subtree: true });
+      syncPhoto();
+    }
+
+    // Filtres par région de la galerie
+    var filters = document.getElementById("ville-filters");
+    var grid = document.getElementById("ville-grid");
+    var status = document.getElementById("ville-status");
+    if (filters && grid) {
+      filters.hidden = false;
+      filters.addEventListener("click", function (e) {
+        var b = e.target.closest("button");
+        if (!b) return;
+        var r = b.dataset.region || "";
+        Array.prototype.forEach.call(filters.querySelectorAll("button"), function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        var n = 0;
+        Array.prototype.forEach.call(grid.children, function (li) {
+          var ok = !r || li.dataset.region === r;
+          li.hidden = !ok;
+          if (ok) n++;
+        });
+        if (status) status.textContent = r ? n + " photo" + (n > 1 ? "s" : "") + " · " + r : "";
+      });
+    }
+
+    // Visionneuse
+    var dlg = document.getElementById("ville-lightbox");
+    var links = Array.prototype.slice.call(document.querySelectorAll("a.ville-link[data-ville]"));
+    if (!dlg || !links.length) return;
+    var img = document.getElementById("vl-img");
+    var badge = document.getElementById("vl-badge");
+    var nm = document.getElementById("vl-name");
+    var cap = document.getElementById("vl-cap");
+    var cred = document.getElementById("vl-credit");
+    var mapBtn = document.getElementById("vl-map");
+    var current = null, opener = null;
+    var canDialog = typeof dlg.showModal === "function";
+    function visibleLinks() { return links.filter(function (a) { var li = a.closest("li"); return !li || !li.hidden; }); }
+    function show(slug) {
+      var v = bySlug[slug];
+      if (!v) return;
+      current = slug;
+      img.src = "photos/villes/" + v.slug + ".jpg";
+      img.alt = v.alt;
+      badge.textContent = v.region + " · " + v.country;
+      badge.className = "vl-badge vb-" + (REGION_CLASS[v.region] || "");
+      nm.textContent = label(v);
+      cap.textContent = v.cap;
+      creditInto(cred, v);
+      if (v.place) {
+        mapBtn.href = "carte.html?lieu=" + encodeURIComponent(v.place) + "#carte";
+        mapBtn.textContent = "Voir sur la carte →";
+      } else {
+        mapBtn.href = "carte.html#carte";
+        mapBtn.textContent = "Voir la carte des villes →";
+      }
+    }
+    function open(slug, from) {
+      show(slug);
+      opener = from || null;
+      if (canDialog) { if (!dlg.open) dlg.showModal(); }
+      else { dlg.setAttribute("open", ""); }
+      document.documentElement.classList.add("vl-open");
+      var c = document.getElementById("vl-close");
+      if (c) c.focus();
+    }
+    function close() {
+      if (canDialog && dlg.open) dlg.close(); else dlg.removeAttribute("open");
+      document.documentElement.classList.remove("vl-open");
+      if (opener && opener.focus) opener.focus();
+    }
+    function step(d) {
+      var vis = visibleLinks().map(function (a) { return a.dataset.ville; });
+      if (!vis.length) return;
+      var i = vis.indexOf(current);
+      show(vis[(i + d + vis.length) % vis.length]);
+    }
+    links.forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+        e.preventDefault();
+        open(a.dataset.ville, a);
+      });
+    });
+    document.getElementById("vl-close").addEventListener("click", close);
+    document.getElementById("vl-prev").addEventListener("click", function () { step(-1); });
+    document.getElementById("vl-next").addEventListener("click", function () { step(1); });
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) close(); });
+    dlg.addEventListener("close", function () { document.documentElement.classList.remove("vl-open"); });
+    dlg.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+    });
+    mapBtn.addEventListener("click", function (e) {
+      var v = bySlug[current];
+      if (!v || !v.place || !window.hkSelectPlace || !document.getElementById("map")) return;
+      e.preventDefault();
+      close();
+      window.hkSelectPlace(v.place, true);
+      try { history.replaceState(null, "", "carte.html?lieu=" + encodeURIComponent(v.place) + "#carte"); } catch (err) {}
+    });
+  })();
+
 })();
 

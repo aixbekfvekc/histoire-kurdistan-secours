@@ -1527,3 +1527,75 @@ html.lang-open, html.lang-open body { overflow: hidden; }
   color: var(--muted);
   font-size: .95rem;
 }
+
+/* ---- MA-17 : photos des villes du Kurdistan ---- */
+.villes-home, .villes-section { --vb-turquie: #c2410c; --vb-irak: #15803d; --vb-iran: #1d4ed8; --vb-syrie: #a16207; }
+.ville-grid { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 18px; }
+@media (min-width: 640px) { .ville-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 980px) { .ville-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.ville-strip { list-style: none; margin: 18px -20px 0; padding: 4px 20px 14px; display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+.ville-strip .ville-card { flex: 0 0 78%; max-width: 320px; scroll-snap-align: start; }
+@media (min-width: 640px) { .ville-strip .ville-card { flex-basis: 44%; } }
+@media (min-width: 980px) {
+  .ville-strip { margin-left: 0; margin-right: 0; padding-left: 0; padding-right: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; overflow: visible; }
+  .ville-strip .ville-card { flex: none; max-width: none; }
+}
+.ville-card { min-width: 0; display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); transition: transform .2s ease, box-shadow .2s ease; }
+.ville-card[hidden] { display: none; }
+.ville-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg, var(--shadow)); }
+.ville-link { display: flex; flex-direction: column; flex: 1; color: inherit; text-decoration: none; }
+.ville-photo { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; background: var(--bg-alt); }
+.ville-photo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .45s ease; }
+.ville-link:hover .ville-photo img, .ville-link:focus-visible .ville-photo img { transform: scale(1.05); }
+.ville-link:active .ville-photo img { transform: scale(1.02); }
+.ville-badge { position: absolute; top: 10px; inset-inline-start: 10px; display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 999px; font-size: .76rem; font-weight: 700; color: #fff; background: var(--green-dark); box-shadow: 0 2px 8px rgba(0,0,0,.25); letter-spacing: .01em; }
+.ville-badge.vb-turquie { background: #c2410c; }
+.ville-badge.vb-irak { background: #15803d; }
+.ville-badge.vb-iran { background: #1d4ed8; }
+.ville-badge.vb-syrie { background: #a16207; }
+.ville-body { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px 8px; flex: 1; }
+.ville-name { font-family: var(--serif); font-size: 1.2rem; font-weight: 700; color: var(--green-dark); line-height: 1.25; }
+.ville-ku { font-family: var(--sans); font-weight: 500; font-size: .92em; color: var(--muted); }
+.ville-cap { font-size: .92rem; line-height: 1.55; color: var(--ink); }
+.ville-more { margin-top: auto; padding-top: 4px; font-size: .82rem; font-weight: 600; color: var(--green); }
+.ville-credit { margin: 0; padding: 6px 14px 12px; font-size: .76rem; line-height: 1.45; color: var(--muted); }
+.ville-credit a { color: var(--muted); }
+.ville-filters { margin-top: 14px; }
+.ville-filters small { opacity: .8; font-size: .8em; }
+.ville-status { margin: 8px 0 0; min-height: 1.2em; font-size: .86rem; color: var(--muted); }
+.ville-status:empty { display: none; }
+.villes-cta { margin: 18px 0 0; text-align: center; }
+
+/* Photo dans la fiche ville et dans les bulles de la carte */
+.place-photo { margin: 0 0 12px; }
+.place-photo[hidden] { display: none; }
+.place-photo img, .popup-photo img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 12px; background: var(--bg-alt); }
+.place-photo figcaption, .popup-credit { margin-top: 4px; font-size: .72rem; color: var(--muted); line-height: 1.4; }
+.place-photo figcaption a, .popup-credit a { color: var(--muted); }
+.leaflet-popup-content .popup-photo { margin: 0 0 6px; }
+.leaflet-popup-content-wrapper { overflow: hidden; }
+.city-popup .leaflet-popup-content { margin: 10px 12px 12px; width: 240px !important; }
+.city-popup .leaflet-popup-content strong { display: block; margin-top: 2px; }
+
+/* Visionneuse (lightbox) */
+.ville-lightbox { border: 0; padding: 0; background: transparent; max-width: min(960px, calc(100vw - 20px)); width: 100%; max-height: calc(100dvh - 20px); color: var(--ink); }
+.ville-lightbox::backdrop { background: rgba(10, 14, 12, .78); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+.vl-inner { position: relative; background: var(--card); border-radius: 18px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.45); max-height: calc(100dvh - 20px); overflow-y: auto; }
+.vl-img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: #000; }
+.vl-close { position: absolute; top: 10px; inset-inline-end: 10px; width: 44px; height: 44px; border-radius: 50%; border: 2px solid rgba(255,255,255,.7); background: rgba(0,0,0,.55); color: #fff; font-size: 1.1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.vl-text { padding: 14px 18px 18px; }
+.vl-badge { display: inline-block; margin: 0 0 6px; padding: 2px 10px; border-radius: 999px; font-size: .76rem; font-weight: 700; color: #fff; background: var(--green-dark); }
+.vl-badge.vb-turquie { background: #c2410c; }
+.vl-badge.vb-irak { background: #15803d; }
+.vl-badge.vb-iran { background: #1d4ed8; }
+.vl-badge.vb-syrie { background: #a16207; }
+.vl-name { margin: 0 0 6px; font-size: 1.4rem; color: var(--green-dark); }
+.vl-cap { margin: 0 0 6px; line-height: 1.6; }
+.vl-credit { padding: 0; margin: 0 0 12px; }
+.vl-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+html.vl-open { overflow: hidden; }
+@media (max-width: 480px) {
+  .ville-lightbox { max-width: calc(100vw - 12px); }
+  .vl-text { padding: 12px 14px 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .ville-photo img, .ville-card { transition: none; } }
