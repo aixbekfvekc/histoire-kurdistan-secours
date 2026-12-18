@@ -1599,3 +1599,345 @@ html.vl-open { overflow: hidden; }
   .vl-text { padding: 12px 14px 16px; }
 }
 @media (prefers-reduced-motion: reduce) { .ville-photo img, .ville-card { transition: none; } }
+
+/* ---- MA-18 : agrandissement global + témoignages & encadrés de précision ---- */
+body {
+  font-size: 18.5px;
+  line-height: 1.78;
+}
+@media (min-width: 720px) {
+  body {
+    font-size: 19.5px;
+  }
+}
+
+.section {
+  max-width: 1100px;
+  padding: 56px 20px;
+}
+.section-alt > * {
+  max-width: 1060px;
+}
+@media (min-width: 720px) {
+  .section {
+    padding: 84px 28px;
+  }
+}
+
+/* Titres et paragraphes agrandis pour un confort de lecture optimal sur iPhone et ordinateur */
+.home-hero h1 {
+  font-size: clamp(3.15rem, 13.5vw, 5.9rem);
+}
+.page-hero h1 {
+  font-size: clamp(2.35rem, 8.8vw, 3.9rem);
+  line-height: 1.08;
+}
+.home-hero .lead,
+.page-hero .lead,
+.lead {
+  font-size: clamp(1.14rem, 3.8vw, 1.38rem);
+  line-height: 1.62;
+}
+h2 {
+  font-size: clamp(2.05rem, 6.8vw, 2.95rem);
+  line-height: 1.18;
+}
+h3,
+.card h3,
+.figure h3,
+.du-jour-card h3,
+.timeline-head h3,
+.temoignage-card h3,
+.callout-precision h3 {
+  font-size: clamp(1.45rem, 4.6vw, 1.7rem);
+  line-height: 1.28;
+}
+.region h3 {
+  font-size: clamp(1.65rem, 5vw, 1.95rem);
+}
+main p:not(.du-jour-eyebrow):not(.region-tag):not(.search-status):not(.ville-credit):not(.ville-status):not(.temoignage-src):not(.temoignage-mini-attr):not(.quiz-step):not(.quiz-share-status):not(.share-status),
+.prose,
+.card p,
+.region p:not(.region-tag),
+.figure p,
+.timeline p,
+.timeline li p,
+.du-jour-card p,
+.glossary dd,
+.facts dd,
+.caption,
+.period-intro,
+.temoignage-context,
+.temoignage-after,
+.temoignage-factbox p,
+.callout-precision p {
+  font-size: 1em;
+  line-height: 1.76;
+}
+.prose {
+  max-width: 70ch;
+}
+.du-jour-fact {
+  font-size: 1.18rem;
+  line-height: 1.58;
+}
+.pc-title {
+  font-size: 1.3rem;
+}
+.pc-desc {
+  font-size: .98rem;
+  line-height: 1.5;
+}
+.timeline h4 {
+  font-size: 1.18rem;
+}
+.quiz h3 {
+  font-size: 1.36rem;
+}
+
+/* Cartes, zones tactiles et boutons plus confortables */
+.card,
+.figure,
+.region,
+.du-jour-card {
+  padding: 22px 20px;
+}
+@media (min-width: 720px) {
+  .card,
+  .figure,
+  .region,
+  .du-jour-card {
+    padding: 26px 26px;
+  }
+}
+.btn,
+.btn-small,
+.chip,
+.pill {
+  min-height: 48px;
+  padding: 11px 18px;
+  font-size: 1rem;
+}
+
+/* Photos des villes agrandies (iPhone et ordinateur) */
+.ville-strip .ville-card {
+  flex: 0 0 86%;
+  max-width: 356px;
+}
+@media (min-width: 640px) {
+  .ville-strip .ville-card {
+    flex-basis: 46%;
+    max-width: none;
+  }
+}
+.ville-photo {
+  aspect-ratio: 4 / 3;
+}
+.ville-body {
+  padding: 16px 18px 10px;
+  gap: 8px;
+}
+.ville-name {
+  font-size: 1.32rem;
+}
+.ville-cap {
+  font-size: .98rem;
+  line-height: 1.62;
+}
+.ville-credit {
+  padding: 6px 18px 14px;
+  font-size: .82rem;
+}
+.place-photo img {
+  aspect-ratio: 4 / 3;
+}
+
+/* Encadrés de précision sur les pages de contenu */
+.callout-precision {
+  margin-top: 28px;
+  padding: 22px 22px;
+  border-radius: var(--radius);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-inline-start: 5px solid var(--green);
+  box-shadow: var(--shadow);
+}
+.callout-precision h3 {
+  margin: 0 0 10px;
+  color: var(--green-dark);
+}
+.callout-precision p {
+  margin: 0;
+}
+.callout-precision code {
+  font-size: .92em;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--bg-alt);
+}
+
+/* Section Témoignages et textes des grands événements */
+.temoignages-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 22px;
+  margin-top: 24px;
+}
+@media (min-width: 900px) {
+  .temoignages-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+.temoignage-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 24px 20px;
+  border-radius: var(--radius);
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+@media (min-width: 720px) {
+  .temoignage-card {
+    padding: 28px 26px;
+  }
+}
+.temoignage-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+.temoignage-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--green-dark);
+}
+.badge-temoin { background: #9b1c1c; }
+.badge-rapport { background: #1e40af; }
+.badge-recit { background: #92400e; }
+.badge-texte { background: var(--green-dark); }
+.temoignage-date {
+  font-size: .88rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.temoignage-card h3 {
+  margin: 0;
+  color: var(--green-dark);
+}
+.temoignage-context,
+.temoignage-after {
+  margin: 0;
+}
+.temoignage-quote {
+  margin: 2px 0;
+  padding: 16px 18px;
+  border-inline-start: 4px solid var(--gold);
+  background: var(--bg-alt);
+  border-radius: 10px;
+}
+.temoignage-quote p {
+  margin: 0 0 10px;
+  font-family: var(--serif);
+  font-size: 1.12rem;
+  line-height: 1.62;
+  color: var(--ink);
+}
+.temoignage-quote footer {
+  font-size: .9rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.temoignage-factbox {
+  padding: 16px 18px;
+  border-inline-start: 4px solid var(--green);
+  background: var(--bg-alt);
+  border-radius: 10px;
+}
+.temoignage-factbox p {
+  margin: 0;
+}
+.temoignage-src {
+  margin: auto 0 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  font-size: .9rem;
+  line-height: 1.55;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.temoignage-src a {
+  color: var(--green-dark);
+  font-weight: 600;
+}
+
+/* Aperçu Témoignages sur la page d'accueil */
+.temoignages-preview {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-top: 20px;
+}
+@media (min-width: 860px) {
+  .temoignages-preview {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.temoignage-mini {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+  border-radius: var(--radius);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-inline-start: 4px solid var(--gold);
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+.temoignage-mini blockquote {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.12rem;
+  line-height: 1.55;
+  color: var(--ink);
+  flex: 1;
+}
+.temoignage-mini-attr {
+  margin: 0;
+  font-size: .88rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* Mode sombre pour les nouveaux blocs MA-18 */
+:root[data-theme="dark"] .temoignage-card h3,
+:root[data-theme="dark"] .callout-precision h3,
+:root[data-theme="dark"] .temoignage-src a {
+  color: #d8ecdc;
+}
+:root[data-theme="dark"] .badge-texte {
+  background: #1f6b48;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .temoignage-card h3,
+  :root:not([data-theme="light"]) .callout-precision h3,
+  :root:not([data-theme="light"]) .temoignage-src a {
+    color: #d8ecdc;
+  }
+  :root:not([data-theme="light"]) .badge-texte {
+    background: #1f6b48;
+  }
+}

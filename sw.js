@@ -1,5 +1,5 @@
 // Service Worker pour Histoire du Kurdistan (PWA + mode hors ligne)
-const CACHE = "hk-cache-v3";
+const CACHE = "hk-cache-v4";
 const PRECACHE = [
   "./",
   "./index.html",
